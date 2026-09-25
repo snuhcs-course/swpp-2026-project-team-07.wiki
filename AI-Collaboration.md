@@ -27,3 +27,7 @@ The user supplied the initial-proposal link, revised story source, schedule and 
 ## Outstanding disclosure work
 
 Add teammates' actual AI use, relevant prompt/output examples, accepted/rejected output, human corrections and verification evidence as supplied. Human hours, agent hours and token usage were not reconstructed. Do not infer zero usage from missing records. The local app's detailed historical verification records should accompany later code publication; they are not reproduced here as fresh test results.
+
+## September 25 documentation update
+
+OpenAI Codex compared the retrieved source versions, summarized draft conflicts, formatted the Injoon Edit proposal text into Markdown, refreshed user-story template wording and published the user-authorized Wiki update. The published draft is not evidence of team approval; Google files, implementation and tests were not changed.

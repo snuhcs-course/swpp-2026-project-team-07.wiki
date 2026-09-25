@@ -8,6 +8,14 @@ Sources: the initial proposal Google Doc, the selected Revised copy user-story t
 
 Preserved initial-proposal history and member attribution. Recommendations, unconfirmed schedule assignments and implementation limits remain explicit. No revised proposal, meeting attendance, test results or submission receipt was invented.
 
+## 2026-09-25 — Revised proposal drafts and source refresh
+
+Published at the user's request. Added a proposal-version overview and a full text transcription of the observed “Proposal 2.2 [Injoon Edit]” tab. Preserved the initial proposal and figure. Flagged frontend, speech-model, language/Q&A scope and acceptance-criterion differences without adopting draft edits as team decisions.
+
+Refreshed the revised story template wording; the four stories and substantive criteria remain unchanged. Schedule values in all four monitored tabs are unchanged from the September 24 baseline. Updated navigation and AI disclosure. Embedded figures in revised drafts were not reproduced or compared, and competitor claims were not independently verified.
+
+The existing daily 09:00 Asia/Seoul monitor remains active. This explicit Wiki publication does not enable automatic future pushes.
+
 ## Monitoring policy
 
 The authorized source monitor runs daily at 09:00 Asia/Seoul. It appends detected changes and before/after evidence to the local Markdown change log. It does not edit Google sources or automatically push to this Wiki. This publication authorization covers the present update; ongoing remote publication would require a separate instruction.

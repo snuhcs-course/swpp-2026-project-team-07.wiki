@@ -1,14 +1,14 @@
 # Requirements — revised user stories
 
-Source-based documentation, updated 2026-09-23. Source selected by the user on 2026-09-23: [Revised copy](https://docs.google.com/document/d/1Luup8CsCdOuLiFHJE2nzAjA6Etv9Robeo4Ow6YhdJGE/edit?tab=t.fe8ra537zczm). Retrieved 2026-09-23. Attribution and wording below are retained from that tab. Selection confirms which document version to use; it does not establish implementation or test results.
+Source-based documentation, updated 2026-09-25. Source selected by the user on 2026-09-23: [Revised copy](https://docs.google.com/document/d/1Luup8CsCdOuLiFHJE2nzAjA6Etv9Robeo4Ow6YhdJGE/edit?tab=t.fe8ra537zczm). Retrieved 2026-09-25. Attribution and wording below are retained from that tab. Selection confirms which document version to use; it does not establish implementation or test results.
 
 Week 4 Team Exercise: User Stories & User Acceptance Criteria
 
-Team 07 — OutLoud
+Team 07 OutLoud
 
 ## 1. User Stories
 
-Connextra format: As a `role`, I want to `capability`, so that `benefit`.
+Connextra format: As a `role`, I want to `capability`, so that `<receive benefit>`
 
 ### 최재원
 
@@ -29,6 +29,13 @@ As a professor, I want feedback on explanations that may be difficult for my stu
 ## 2. User Acceptance Criteria
 
 Given–When–Then format: initial context, user action, expected outcome.
+
+```text
+GWT format :
+Given <initial context>,
+When <user action or triggering event>,
+Then <expected outcome>
+```
 
 ### 최재원
 
