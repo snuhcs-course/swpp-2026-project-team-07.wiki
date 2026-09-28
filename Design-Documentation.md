@@ -15,7 +15,7 @@ This page describes the initial implementation design for the [Requirements & Sp
 OutLoud uses an Android client and a Python backend. The client captures presentation events and shows results; the backend owns persistent data, coordinates AI calls, and validates outputs. Transcription and analysis run outside interactive HTTP requests because their latency and failures must not block recording or navigation.
 
 ```mermaid
-flowchart LR
+flowchart TD
     U[Presenter] --> APP[Android app
 Expo + React Native + TypeScript]
     APP -->|HTTPS REST: deck, attempt, status, results| API[Django REST API]
