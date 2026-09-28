@@ -9,7 +9,7 @@ Team 07 (치르치르): 박서연 · 최재원 · 현주영 · 전인준
 | Page | Contents and status |
 | --- | --- |
 | [Proposal](Proposal) | Initial proposal, including its original concept figure; historical scope is preserved |
-| [Revised proposal](Revised-Proposal) | Source text of Proposal 2.2 [Injoon Edit], explicitly a working draft |
+| [Revised proposal](Revised-Proposal) | Source text of Proposal 2.2, explicitly a working draft |
 | [Proposal versions](Proposal-Revisions) | Source links, meaningful changes and unresolved differences |
 | [Requirements & Specifications](Requirements-&-Specifications) | Iteration 1 specification based on the submitted final proposal: scope, user stories, acceptance criteria, quality requirements, and UI flows |
 | [Design Documentation](Design-Documentation) | Initial architecture, data model, API contracts, processing/recovery design, and prototype-learning checkpoints |
