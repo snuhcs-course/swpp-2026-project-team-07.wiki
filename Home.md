@@ -12,7 +12,7 @@ Team 07 (치르치르): 박서연 · 최재원 · 현주영 · 전인준
 | [Revised proposal](Revised-Proposal) | Source text of Proposal 2.2, explicitly a working draft |
 | [Proposal versions](Proposal-Revisions) | Source links, meaningful changes and unresolved differences |
 | [Requirements & Specifications](Requirements-&-Specifications) | Iteration 1 specification based on the submitted final proposal: scope, user stories, acceptance criteria, quality requirements, and UI flows |
-| [Design Documentation](Design-Documentation) | Rev.3.0 review draft: system architecture, database relationships, processing workflows, feedback and frontend state ownership. [PDF](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/OutLoud_Design_Documentation.pdf) |
+| [Design Documentation](Design-Documentation) | Initial architecture, data model, API contracts, processing/recovery design, and prototype-learning checkpoints |
 | [User-story exercise](Requirements) | Historical four-story exercise with original member attribution |
 | [TA feedback](TA-Feedback) | Original Korean feedback and a clearly marked recommended response tracker |
 | [Project schedule](Project-Schedule) | Working Google Sheet and planning-status notes |
@@ -29,7 +29,7 @@ The initial proposal is a live-source transcription, not a verified copy of the 
 
 A local sample frontend exists, but production recording, transcription, feedback and backend integration are not established by these pages. No production readiness, completed acceptance testing or beta-user results are claimed.
 
-Design Documentation was updated on 2026-10-09 to Rev.3.0 with six approved figures across eight panels. It distinguishes merged code, the unmerged PR #17-21 integration, local frontend work and planned extensions. Application testing remains in separate documentation. Actual team meeting notes and teammates' additional AI-use records have not yet been supplied for publication; no entries are invented here.
+Design documentation now records the initial plan and will be updated with actual prototype learning; testing documentation will expand with iteration work. Actual team meeting notes and teammates' additional AI-use records have not yet been supplied for publication; no entries are invented here.
 
 ## Source updates
 

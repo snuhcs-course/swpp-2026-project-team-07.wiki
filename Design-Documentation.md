@@ -1,222 +1,253 @@
-# OutLoud Design Documentation
+# Design Documentation
 
-Team 07 | Rev.3.0 review draft | 9 October 2026
+**OutLoud — Team 07 (치르치르)** · Iteration 1 · Version 1.0 · 2026-09-28
 
-OutLoud is an Android presentation-rehearsal app. Presenters import PDF slides, record a rehearsal and review their speech against the slides they visited. The design keeps recording and playback on the phone while the backend produces timestamped transcripts and evidence-linked coaching.
+This page describes the initial implementation design for the [Requirements & Specifications](Requirements-&-Specifications). The architecture follows the submitted final proposal; detailed entities, contracts, and algorithms below are the proposed realization of that scope. They are not claims that endpoints or integrations have already been deployed. Test cases and results belong in separate Testing Documentation; this page records design, rationale, and prototype learning status.
 
-## 1. Document Revision History
+## Document revision history
 
-| Version | Date | Description |
+| Version | Date | Major changes |
 | --- | --- | --- |
-| Rev.1.0 | 2026-09-28 | Initial architecture, data model and processing design. |
-| Rev.2.0 (draft) | 2026-10-09 | Reconciled the design with recording, persistence, transcription, review and feedback implementation. |
-| Rev.3.0 (review draft) | 2026-10-09 | Integrated the Phase 1 diagrams; rewrote component responsibilities, workflows and design rationale; shortened API detail. |
+| 1.0 | 2026-09-28 | Define architecture, component responsibilities, data model, API contracts, alignment/evidence rules, asynchronous processing, and Iteration 1 learning checkpoints. |
 
-**Implementation scope, checked 9 October 2026.** **Merged** main contains the scaffold, initial models, hosted Whisper adapter and alignment logic. **Unmerged** PRs #17-21 contain the integrated design in Figures 1-5; #17 incorporates #13's recording contribution. **Local-only** denotes the controller/layout refactor on `codex/refactor-design` in Figure 6. **Planned** features appear in section 8. Exact revisions belong to the supporting source snapshot. These labels describe code availability, not deployment or test completion.
+## 1. System architecture
 
-### Contents
+OutLoud uses an Android client and a Python backend. The client captures presentation events and shows results; the backend owns persistent data, coordinates AI calls, and validates outputs. Transcription and analysis run outside interactive HTTP requests because their latency and failures must not block recording or navigation.
 
-- [2. System Architecture](#2-system-architecture)
-- [3. Database Design](#3-database-design)
-- [4. Backend and API Design](#4-backend-and-api-design)
-- [5. Recording, Transcription, and Slide Alignment](#5-recording-transcription-and-slide-alignment)
-- [6. AI Feedback Design](#6-ai-feedback-design)
-- [7. Frontend Architecture](#7-frontend-architecture)
-- [8. Planned Extensions](#8-planned-extensions)
-- [9. References](#9-references)
-
-## 2. System Architecture
-
-![Figure 1. System Architecture](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-1-system.svg)
-
-**Figure 1. System Architecture (Unmerged integration).** Device, backend and provider boundaries separate interactive capture from asynchronous analysis. PostgreSQL stores durable job state; Redis transports job identities. API and worker processes share media storage. [Open full-size SVG](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-1-system.svg).
-
-The Android client owns PDF navigation, microphone capture, consent and playback. It writes each rehearsal to private device storage before starting an upload. Django validates and persists the upload, prepares PDF pages during the deck request, and admits analysis jobs. Celery workers read saved media, call AI providers and store derived results. Beat schedules recovery tasks through Redis; workers perform the database scans and recovery.
-
-The client sends PDF/audio files and slide-event metadata through REST, then reads saved progress and results. Hosted OpenAI `whisper-1` receives original audio for transcription. A separate backend-configured OpenAI or Gemini adapter receives slide images/text and rehearsal context for descriptions and coaching. Provider credentials remain on the server. Current deployment uses local Compose services; private multi-user deployment remains planned.
-
-### Dependencies and responsibilities
-
-| Layer | Frameworks and libraries | Role |
-| --- | --- | --- |
-| Android UI | Expo, React Native, TypeScript, Expo Router | Routes, feature hosts and views. |
-| Device integrations | `react-native-pdf`, `expo-audio`, `expo-sqlite`, `expo-file-system`, `expo-document-picker` | Native PDF/audio, metadata persistence and private media import/storage. |
-| API and workers | Django REST Framework, Celery, Redis | Request validation, service orchestration and background task delivery. |
-| Media and AI | pypdfium2, pypdf, Pillow; PyAV, Silero ONNX; OpenAI/Gemini adapters | PDF preparation, speech-presence detection and external inference. |
-| Server storage | PostgreSQL and a shared media volume | Relational identities, JSON results, durable jobs and media files. |
-
-### Architectural decisions
-
-Local capture keeps recording responsive during network or provider failure. Backend inference centralizes credentials and avoids packaging a transcription model on Android, at the cost of connectivity, service charges and disclosure requirements. The phone can replay saved audio before any analysis finishes.
-
-REST polling suits analysis that may outlast a request or continue after the app closes. Reopening review reads persisted state without rebuilding a streaming session. Polling adds requests and some update delay compared with WebSockets, but avoids maintaining a persistent connection for this workflow.
-
-The API commits job state before publishing to Redis. A missed notification can therefore be recovered from PostgreSQL. Revision and claim checks prevent duplicate deliveries or expired workers from publishing conflicting results. This requires more coordination than a queue-only design, but preserves recoverability across process restarts. Original media and completed intermediate results remain independent of later-stage success.
-
-Source entry points: [deployment](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/compose.yaml), [storage service](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/backend/rehearsals/services/storage.py), [task entry points](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/backend/rehearsals/tasks.py).
-
-## 3. Database Design
-
-### Core rehearsal data
-
-![Figure 2. Core Database ER Diagram](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-2-core.svg)
-
-**Figure 2. Core Database ER Diagram (Unmerged integration).** Decks own ordered slides and support multiple attempts. Each attempt retains its audio timeline and processing receipts. PK, FK and UQ mark keys and uniqueness; `?` marks nullable fields. Deletion labels describe Django ORM policies. [Open full-size SVG](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-2-core.svg).
-
-A **Deck** represents a prepared PDF. The content hash and preparation version identify reusable preparation output, while `(deck_id, slide_index)` uniquely identifies each **Slide**. A new recording creates a new **Attempt** UUID. Upload and processing retries retain that UUID and source audio, so retrying cannot create a second rehearsal in history.
-
-Slide events, transcript words, chronological visits and metrics are JSON on Attempt. Review normally reads this timeline together; separate word/visit tables would introduce joins without serving a current independent editing workflow. The tradeoff is that services must validate JSON structure and timing. File fields reference PDFs, audio and slide images in shared media storage. **ProviderRequest** holds one private transcription receipt per attempt generation, allowing normalization or alignment to recover without repeating completed provider work.
-
-Slides cascade with a deleted deck, while attempts protect a referenced deck. These ORM constraints preserve relationships; a user-facing deletion operation still needs coordinated file and job cleanup.
-
-### Reusable descriptions and coaching history
-
-![Figure 3. AI Feedback Database ER Diagram](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-3-feedback.svg)
-
-**Figure 3. AI Feedback Database ER Diagram (Unmerged PR #21).** Deck descriptions can serve multiple attempts. Versioned jobs capture the description content used for coaching; each provider receipt has exactly one job owner. Core Deck and Attempt entities provide the connection to Figure 2. [Open full-size SVG](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-3-feedback.svg).
-
-**DescriptionSet** caches slide descriptions within a scope defined by the deck, slide-source fingerprint, provider, project, model, prompt and schema versions. **DescriptionJob** records each generation. This scope prevents incompatible inputs or provider configurations from sharing a cache entry.
-
-An attempt has at most one **FeedbackAnalysis**, which owns successive **FeedbackJobs**. Each job captures the rehearsal source and the exact description revision it used. Processing revisions identify authorized work; description revisions identify editable content. An edit advances both description content and processing revisions, invalidating old worker writes and making dependent coaching stale. **FeedbackRequest** has an exclusive description-job or coaching-job owner, enforced by nullable one-to-one relationships and a check constraint. Receipts remain private. Operational quota/reservation models share limits across both stages and are omitted from this focused ERD.
-
-These relationships favor reproducible results and selective recovery over a single mutable feedback field. Full constraints and persistence behavior are defined in the [models](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/backend/rehearsals/models.py).
-
-### Device-side persistence
-
-SQLite stores JSON domain records in a key/value table: the local catalog, capture checkpoints, consent and cached review state. App-private files hold PDFs and audio. Checkpoints make interrupted capture discoverable, but recovery still depends on a playable native file. API-address-scoped mappings and caches separate server histories; downloaded review copies remain distinct from original captures. This supports offline playback without treating the local cache as the server's job authority. See [recording storage](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/mobile/src/features/recording/storage.ts).
-
-## 4. Backend and API Design
-
-HTTP views validate inputs and serialize public state. Storage, processing, description and coaching services own domain rules; Celery tasks delegate to them for generation and recovery. Inference runs outside HTTP requests and database transactions. PDF preparation currently runs during deck upload.
-
-All routes use `/api/` and trailing slashes. The table shows paths relative to that prefix. The [API contract](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/docs/api-contract.md) remains the detailed reference for payloads, revisions and error cases.
-
-| Endpoint group | Main routes | Responsibility |
-| --- | --- | --- |
-| Decks | POST `decks/`; GET `decks/{id}/` | Prepare/store PDFs; retrieve slide metadata. |
-| Attempts | POST `attempts/`; GET `attempts/{id}/`; GET `decks/{id}/attempts/` | Persist recordings; read results and history. |
-| Transcription | POST `attempts/{id}/process/` | Admit initial processing or an explicit retry. |
-| Descriptions | GET/PATCH `decks/{id}/descriptions/`; POST `decks/{id}/descriptions/generate/` | Read, edit or generate reusable descriptions. |
-| Coaching | GET `attempts/{id}/feedback/`; POST `attempts/{id}/feedback/generate/` | Read or explicitly generate rehearsal coaching. |
-| Operations | GET `health/`; GET `ready/` | API liveness and database/broker reachability. |
-
-### Request and result conventions
-
-Upload and analysis are separate operations. `POST /api/attempts/` accepts multipart `audio` and a JSON-string `metadata` field. This illustrative metadata records a return to the first slide:
-
-```json
-{
-  "id": "33333333-3333-4333-8333-333333333333",
-  "deck_id": "11111111-1111-4111-8111-111111111111",
-  "duration_ms": 12000,
-  "audience": "Students new to the topic",
-  "slide_events": [
-    {"slide_index": 0, "at_ms": 0},
-    {"slide_index": 1, "at_ms": 4000},
-    {"slide_index": 0, "at_ms": 9000}
-  ]
-}
+```mermaid
+flowchart TD
+    U[Presenter] --> APP[Android app
+Expo + React Native + TypeScript]
+    APP -->|HTTPS REST: deck, attempt, status, results| API[Django REST API]
+    API --> DB[(PostgreSQL
+identities, events, status, results)]
+    API --> FILES[(Private file storage
+PDFs, slide images, audio)]
+    API --> JOBS[Durable background jobs]
+    JOBS --> WORKER[Python processing worker]
+    WORKER --> FILES
+    WORKER --> DB
+    WORKER -->|Audio| STT[Hosted OpenAI whisper-1]
+    STT -->|Transcript and word timestamps| WORKER
+    WORKER -->|Slide image, text, aligned speech, context| LLM[Gemini candidate model]
+    LLM -->|Structured candidate suggestions and key ideas| WORKER
+    WORKER --> VALIDATE[Reference and schema validation]
+    VALIDATE --> DB
 ```
 
-A newly stored attempt returns HTTP 201:
+### Components and ownership
 
-```json
-{"attempt_id": "33333333-3333-4333-8333-333333333333", "status": "pending"}
+| Component | Responsibility in our code | External dependency or unresolved choice |
+| --- | --- | --- |
+| Android screens/navigation | Library, setup, recording, processing state, slide review, history, retry, comparison | Expo, React Native, TypeScript; exact PDF/audio libraries and compatible Android build to be validated |
+| Recording controller | Start/stop capture; collect monotonic elapsed-time slide events; retain local file until upload acknowledgment | Android microphone permission and audio module |
+| API/service layer | Validate requests and ownership; persist deck/attempt records; enqueue work; expose status/results | Python and Django REST |
+| Slide preparation | Validate PDF, render ordered page images, extract available text, assign stable slide IDs | PDF renderer/text extraction library to be selected; image-only pages must retain visual input |
+| Transcription adapter | Submit saved audio; preserve provider output separately; normalize word/time records | Hosted `whisper-1`, as specified in final proposal; fidelity requires pilot validation |
+| Alignment/statistics | Associate words with slide visits; compute elapsed-time pace and durations; optional audio pause analysis | Pause-analysis library/rule remains a pilot decision |
+| Analysis adapter | Build bounded per-slide input; generate separate key ideas and candidate suggestions | Gemini is the proposed candidate; exact model/version and configuration remain open |
+| Evidence validator | Check schema, IDs, ranges, and transcript quotations before publishing | Our Python code; structural validity does not establish semantic correctness |
+| Persistence/worker | Save immutable rehearsal inputs, version derived analyses, retry failed stages | PostgreSQL and private file storage; durable job implementation/provider not yet fixed |
+
+### Architectural decisions and rationale
+
+- **Client–server separation:** phones handle presentation interaction and audio capture; server-side adapters centralize model credentials, validation, and processing recovery.
+- **REST with asynchronous status:** clients create resources and query job state. Continuous live AI feedback is outside MVP scope, so a WebSocket channel is not required initially. Polling interval/backoff is a prototype decision.
+- **Hosted transcription:** follow the final proposal's `whisper-1` choice and test word timing and disfluency preservation before relying on either. Model output is recognized text, not a guaranteed verbatim record.
+- **Image plus text analysis:** the model receives slide images to retain charts/diagrams, together with extracted text and aligned speech. Text extraction alone is not assumed sufficient.
+- **Our code controls identity and evidence:** stable slide IDs and attempt IDs determine comparison and replay; the model does not select arbitrary files or assign authoritative timestamps.
+- **Background processing:** persist the recording first, then process it. Successful stages can be reused after later-stage failure. Job retry is distinct from recording a new rehearsal.
+- **Explicit uncertainty:** the UI labels uncertain content feedback as a possible issue; no structural validator is described as proof that an AI interpretation is true.
+
+## 2. Data model
+
+The following relational model is the proposed implementation contract. Primary IDs are opaque identifiers; page numbers are display/order fields, not cross-deck identities. Audio times are integer milliseconds from the start of the specific attempt recording.
+
+```mermaid
+erDiagram
+    OWNER ||--o{ DECK : owns
+    DECK ||--|{ SLIDE : contains
+    DECK ||--o{ ATTEMPT : has
+    ATTEMPT ||--|{ ATTEMPT_SLIDE : selects
+    SLIDE ||--o{ ATTEMPT_SLIDE : identifies
+    ATTEMPT ||--o{ SLIDE_VISIT : records
+    SLIDE ||--o{ SLIDE_VISIT : displayed
+    ATTEMPT ||--o{ ANALYSIS_RUN : processes
+    ANALYSIS_RUN ||--o{ TRANSCRIPT_WORD : produces
+    SLIDE_VISIT ||--o{ WORD_ALIGNMENT : contains
+    TRANSCRIPT_WORD ||--o| WORD_ALIGNMENT : assigned
+    ANALYSIS_RUN ||--o{ SLIDE_RESULT : produces
+    SLIDE ||--o{ SLIDE_RESULT : describes
+    SLIDE_RESULT ||--o{ FEEDBACK_ITEM : contains
+    FEEDBACK_ITEM ||--|{ EVIDENCE_REFERENCE : supported_by
 ```
 
-Initial processing accepts `{}`; an active request returns HTTP 202 with saved state. GET returns available results without generating new work. Wire fields use snake_case, zero-based slide indexes and integer milliseconds. Public state separates progress, usable partial results and retry eligibility. The [TypeScript contracts](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/mobile/src/contracts/index.ts) and client parsers define the frontend boundary.
-
-Validation rejects invalid inputs; conflicting content, stale revisions and missing retry confirmation produce conflicts. Provider failures retain stage-specific errors and usable data. After a client timeout, refresh saved state before retrying: the server may have continued processing. See [routes](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/backend/rehearsals/urls.py) and [views](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/backend/rehearsals/views.py).
-
-## 5. Recording, Transcription, and Slide Alignment
-
-![Figure 4A. Recording and Durable Upload](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-4a-capture.svg)
-
-**Figure 4A. Recording and Durable Upload (Unmerged integration).** Permission precedes capture; finalized local storage precedes upload. Failed upload leaves playback available and retains the recording identity for retry. Figure 4B continues once the client knows a server attempt. [Open full-size SVG](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-4a-capture.svg).
-
-The recording host requests microphone permission, then saves the new attempt identity, audio target and initial slide checkpoint. During capture it records confirmed PDF page changes against native audio time. Stop finalizes the file and saves the attempt before the saved-review screen begins network work. This ordering protects the rehearsal from upload failure. An interrupted native recording can be recovered only if its file is playable. Current upload limits are 1-10 slides, a 20 MiB PDF, ten minutes of audio and 25,000,000 audio bytes. The lifecycle is implemented in [RehearsalScreen](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/mobile/src/features/recording/RehearsalScreen.tsx) and [stopCapture](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/mobile/src/features/recording/stopCapture.ts).
-
-![Figure 4B. Transcription, Alignment and Review](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-4b-processing.svg)
-
-**Figure 4B. Transcription, Alignment and Review (Unmerged integration).** Consent-controlled admission starts background work while foreground review polls persisted state. Recovery reuses durable results and requires confirmation for uncertain submitted requests. Lifelines combine each participant's internal service/database operations; Figure 1 shows physical boundaries. [Open full-size SVG](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-4b-processing.svg).
-
-A durable new-capture intent coordinates upload, then requests initial transcription after the first-use OpenAI disclosure. Cancelling leaves the upload saved; older recordings use an explicit Analyze action. Polling requires a server attempt known to the current API address and stops when review leaves the foreground. Opening history or replaying audio does not authorize new analysis.
-
-The worker claims a processing revision, reuses saved transcript/receipt data when available, or runs a speech-presence check before Whisper. The gate uses a temporary decoded waveform; transcription receives unchanged original audio. No-speech recordings retain visits and timing with an empty transcript. The worker saves the transcript before alignment, so an alignment failure does not erase recognized speech.
-
-### Word-start alignment and synchronized review
-
-Slide events define chronological half-open intervals `[start_ms, end_ms)`; the final visit ends at the recording duration. Each word belongs to the visit containing its **start time**, found with `bisect_right`. In the example from section 4, slide 0 occupies [0, 4000) and [9000, 12000), while slide 1 occupies [4000, 9000). A word starting at 4000 belongs to slide 1. Repeated/backward visits stay separate, and the last event wins when transitions share a timestamp.
-
-This rule preserves the recorded navigation and gives exact-boundary words a deterministic owner. A word may finish after a slide transition without being split. Invalid timing fails alignment while retaining the transcript. One native player then drives the PDF page, transcript highlighting and evidence seeks from its audio position; missing alignment falls back to recorded navigation. Leaving review or backgrounding pauses playback.
-
-Recovery scans requeue safe interrupted work. Revision and claim-token checks fence stale workers; saved provider output permits downstream recovery without another call. An unknown outcome after provider submission requires explicit acknowledgement before a retry because the service may already have processed it. This reduces repeat work without promising exactly-once execution. Source: [alignment](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/backend/rehearsals/services/alignment.py), [processing](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/backend/rehearsals/services/processing.py), [analysis controller](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/mobile/src/features/transcription/useAttemptAnalysis.ts).
-
-## 6. AI Feedback Design
-
-![Figure 5A. Feedback Generation and Description Reuse](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-5a-generation.svg)
-
-**Figure 5A. Feedback Generation and Description Reuse (Unmerged PR #21).** Explicit generation binds a rehearsal snapshot to compatible slide descriptions. Missing descriptions become a job dependency; coaching reuses the existing transcript. Polling reads saved state while workers process it. [Open full-size SVG](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-5a-generation.svg).
-
-The user requests coaching from saved review. The client reads the backend's provider selection and obtains applicable disclosure consent before sending a generation request. Provider selection is server configuration, and feedback is disabled by default. The API freezes the transcript, visits and audience context, then attaches cached descriptions or waits for their generation. Descriptions interpret slide images/text; their key ideas are distinct from the planned summaries of spoken content.
-
-Separating descriptions from coaching avoids describing unchanged slides for every rehearsal. Capturing their revision also makes the advice traceable after later edits. OpenAI/Gemini adapters supply bounded structured output behind the same service boundary; retry uses the job's saved provider configuration. See [description orchestration](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/backend/rehearsals/services/descriptions.py) and [coaching orchestration](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/backend/rehearsals/services/coaching.py).
-
-### Evidence and result validity
-
-Coaching produces up to three suggestions for consistency, clarity or audience fit. Each suggestion references a slide source and a contiguous run of transcript words within one visit. The backend checks source identity, word indexes, exact quotations and description evidence, then derives the seek interval from saved word timing. This prevents invented citations or ambiguous repeated phrases from becoming playback links.
-
-Unsupported cards are discarded. A result can be partial or validly empty; an all-invalid response is a failed generation. Structural validation establishes traceability, not the semantic correctness or usefulness of advice. The client validates evidence against the loaded rehearsal before enabling seeks through the shared player. Raw provider receipts stay private.
-
-![Figure 5B. Description Edits, Invalidation and Retry](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-5b-recovery.svg)
-
-**Figure 5B. Description Edits, Invalidation and Retry (Unmerged PR #21).** Revision-checked edits protect concurrent changes. Older coaching remains identifiable as stale; explicit regeneration and stage-specific retries reuse saved work. [Open full-size SVG](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-5b-recovery.svg).
-
-PATCH includes the description set and content revision. A conflict preserves the user's local draft for reconciliation. A successful edit advances description and processing revisions, prevents older workers from overwriting it, and marks dependent feedback stale. The UI disables stale evidence actions until regeneration. Keeping old receipts and results supports explanation and recovery without presenting them as current advice.
-
-Description failures retry through the description endpoint; coaching failures use the feedback endpoint. Both require current revisions, with additional confirmation for uncertain provider outcomes. Saved receipts can be normalized again without a new call. Quota handling is provider-specific: eligible OpenAI local waits resume, while Gemini local exhaustion stops with an explicit retry after cooldown. Provider errors do not trigger automatic paid repair calls. The [feedback design](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/docs/ai-feedback.md) and [feedback controller](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/mobile/src/features/feedback/useFeedbackReview.ts) retain the detailed state rules.
-
-## 7. Frontend Architecture
-
-![Figure 6. Frontend Architecture](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-6-frontend.svg)
-
-**Figure 6. Frontend Architecture (Local-only layout refactor).** Expo Router mounts feature hosts. Controllers own state and integrations; type-only layout contracts expose display models, capabilities, guarded callbacks and native surfaces to replaceable views. Shared services depend on the unmerged integration. [Open full-size SVG](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/outloud-design/figure-6-frontend.svg).
-
-Route files adapt navigation parameters to feature hosts. Controllers keep recording, playback, consent, request state and editor drafts above the layout boundary. Layouts arrange views and invoke the supplied commands. They receive no raw recorder/player or storage/API client, so a visual redesign can preserve behavior without creating another implementation of capture or review.
-
-### State ownership
-
-| Host / controller | Owned responsibility |
+| Entity | Main fields and constraints |
 | --- | --- |
-| `LibraryScreen` / `useLibraryController` | PDF import, known presentations, focused refresh and local/server history. |
-| `ViewerScreen` / `useSetupController` | Confirmed native page, deck identity, audience and start eligibility. |
-| `RehearsalScreen` / `useRecordingController` | Recorder lifetime, permissions, interruptions, slide checkpoints and durable save. |
-| `SavedAttemptScreen` / `useSavedReviewController` | One player, media recovery, seek intent and analysis consent/retries. |
-| `FeedbackPanel` / `useFeedbackController` | Feedback generation, description drafts, conflicts and validated evidence actions; wraps `useFeedbackReview`. |
+| Owner | Authorization boundary for private decks/attempts. Account or prototype-session mechanism must be fixed before shared deployment. |
+| Deck | `id`, `owner_id`, title, original PDF file key, preparation status, created time. Reimporting a changed PDF creates a new deck identity; existing slide mappings remain stable. |
+| Slide | `id`, `deck_id`, `page_index`, image key, extracted text, extraction status. Unique `(deck_id, page_index)`. |
+| Attempt | `id`, `deck_id`, optional `parent_attempt_id`, audience description snapshot, recording/upload status, audio key, duration, created time, client request ID. A rehearsal retry creates a new attempt. |
+| AttemptSlide | `attempt_id`, `slide_id`, selected order. Nonempty selection from one deck; preserved even when a selected slide is not visited. |
+| SlideVisit | `id`, `attempt_id`, `slide_id`, event sequence, `start_ms`, `end_ms`. Multiple visits to one slide are permitted and remain separate. |
+| AnalysisRun | `id`, `attempt_id`, state, failure stage/code, model/config/prompt versions, input fingerprint, timing and available cost metadata. Reanalysis uses a new run/version or retries the failed stage; previous published results remain identifiable. |
+| TranscriptWord | `id`, `analysis_run_id`, recognized text, `start_ms`, `end_ms`, provider order. Provider output is retained separately from normalized/aligned data. |
+| WordAlignment | `word_id`, `visit_id`, assignment rule/version. At most one primary visit per word; contextual use does not duplicate ownership. |
+| SlideResult | `id`, `analysis_run_id`, `slide_id`, separate key-ideas text, measured duration/pace/pause values and availability flags. |
+| FeedbackItem | `id`, `slide_result_id`, category, issue, explanation, suggested change, certainty wording, validation status. |
+| EvidenceReference | `feedback_id`, source kind, slide/visit/word references, recording interval, optional slide-text quote or described image region. Every reference resolves inside the authorized attempt/deck. |
 
-Home emphasizes import and recent presentations; Practice groups saved attempts by deck. Saved review presents Overview, Slides and Transcript panels around one player. The review host keeps the feedback controller and media lifecycle outside these panels, so changing views preserves playback position and editor drafts. Evidence actions reveal the relevant slide and use the shared validated seek path.
+**Integrity rules:** selecting a retry range does not copy old speech into the new attempt; only newly recorded audio is analyzed. A comparison requires identical `deck_id` and `slide_id`. A missing slide in one attempt is unavailable, not an empty score. Published analysis outputs are versioned so a retry cannot silently mix transcript/evidence from different runs. Deletion must remove related app-owned files and derivatives; provider-side retention is a separate policy review.
 
-`mobile/src/layouts/contracts.ts` defines the type-only boundary; `registry.ts` and `selection.ts` choose a layout at startup through `EXPO_PUBLIC_UI_LAYOUT`. The local Refactor Design and development-only contract layout use the same hosts. A layout must mount each native stage once and keep it mounted during active capture/playback. An import-boundary check enforces the separation from integration code. This adds a contract-maintenance cost, but confines visual changes to views while controllers continue to own lifecycle rules.
+## 3. Proposed API surface
 
-Local entry points are `docs/ui-layouts.md` and the layout modules above on `codex/refactor-design`; they have no published source link yet. Shared backend calls, including feedback, use [transcription/service.ts](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/mobile/src/features/transcription/service.ts), [transcription/client.ts](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/mobile/src/features/transcription/client.ts) and [services/api.ts](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/mobile/src/services/api.ts).
+All routes are under `/api/v1`. These are planned contracts, not a report of current server routes. Responses use opaque IDs, milliseconds, explicit resource status, and a structured error `{code, message, retryable}`. Ownership checks apply to every resource and file request; the authentication mechanism remains an Iteration 1 decision.
 
-## 8. Planned Extensions
+| Method/path | Main input | Result and behavior |
+| --- | --- | --- |
+| `POST /decks` | Multipart PDF and optional title | Deck ID; preparation status. Reject unreadable/unsupported input. |
+| `GET /decks` | Owner context | Owner's decks and preparation state. |
+| `GET /decks/{deck_id}` | Deck ID | Ordered slide IDs, preview references, preparation state. |
+| `POST /decks/{deck_id}/attempts` | Selected slide IDs, optional audience text, parent attempt, client request ID | New attempt ID or same attempt for a duplicate idempotent request. Reject empty/foreign-deck selection. |
+| `PUT /attempts/{attempt_id}/recording` | Audio, duration, ordered slide events | Persist and validate recording; acknowledge only when safely stored. Reject inconsistent events. |
+| `POST /attempts/{attempt_id}/analyses` | Input/config version and idempotency key | `202` with analysis-run ID; return existing active job for the same input/key. |
+| `GET /attempts/{attempt_id}` | Attempt ID | Recording and processing state, available artifacts, failure/retry information. |
+| `GET /attempts/{attempt_id}/slides/{slide_id}` | Attempt/slide identity | Visits, transcript spans, separate key ideas, metrics, validated feedback, authorized audio reference. |
+| `GET /decks/{deck_id}/attempts` | Deck ID | Attempt history with selected slides and dates. |
+| `GET /decks/{deck_id}/slides/{slide_id}/comparison?left=...&right=...` | Two attempt IDs | Same-slide results with independent timestamps/analysis IDs; reject incompatible identities. |
+| `DELETE /attempts/{attempt_id}` | Confirmed client intent | Delete selected attempt and dependent app-owned data; report completion or retryable failure. |
+| `DELETE /decks/{deck_id}` | Confirmed client intent | Delete deck and its dependent attempts/files. |
 
-| Planned feature | Main architectural work |
+Large-upload limits and transport/chunking behavior will be fixed after format/device tests. A lost upload acknowledgment must be recoverable through attempt status and request identity rather than starting a duplicate attempt. Production traffic uses HTTPS. API/model secrets never appear in the app or returned results.
+
+## 4. Core algorithms and AI processing
+
+### Recording timeline and speech-to-slide matching
+
+1. Use the recording start as `t = 0`. Record the initial slide at zero and each navigation event with monotonic elapsed time relative to the same recording clock.
+2. At Stop, close the last visit at the measured recording duration. Validate nondecreasing event times, selected-slide membership, nonnegative times, and upper bounds.
+3. Create half-open visit intervals `[start_ms, end_ms)`. Repeated visits retain different visit IDs. Equal-time transitions may create zero-duration visits; those receive no pace calculation.
+4. Normalize transcription timestamps to the same unit and recording origin. The proposed deterministic primary assignment uses each word's midpoint and the visit interval containing it. Out-of-range or malformed timestamps are flagged, not silently forced onto a slide.
+5. Add bounded nearby speech only as analysis context. Context is separately labeled and retains its original slide/time identity; it does not change primary word ownership or delivery totals.
+6. Determine context-window bounds and inspect boundary-crossing speech during the pilot. No fixed window is claimed validated yet.
+
+**Example:** visits `(slide 1, 0–10 s)`, `(slide 2, 10–25 s)`, `(slide 1, 25–30 s)` remain three intervals. A word at 12 s belongs to slide 2. Reviewing slide 1 exposes two replay intervals rather than one continuous segment that accidentally includes slide 2.
+
+### Delivery calculations
+
+- Slide time is the sum of that slide's recorded visit durations.
+- Initial displayed pace is `60 × recognized word count / elapsed seconds` for the relevant nonzero visit/slide duration, with this definition exposed in documentation. It is not silently presented as voiced-time speaking rate.
+- No speech/invalid timing yields an unavailable value rather than a normal score. Word recognition quality limits the accuracy of word-based statistics.
+- Pauses come from audio analysis using a documented silence rule. The library, threshold, and noise robustness must be established in the pilot.
+- Filler, repetition, and false-start detection remain disabled/unavailable unless annotated evaluation supports them. Stuttering is optional and separate.
+
+### Content feedback and key ideas
+
+Each per-slide analysis input includes the rendered slide image, available extracted text, aligned transcript, separately marked nearby context, selected practice scope, and optional audience description. Key ideas are generated as a separate summary field without editing the transcript.
+
+The candidate feedback structure includes category, issue, reason, suggested change, slide evidence, transcript/word references, and recording interval. It asks for possible inconsistencies, unclear references, or missing important explanations, not exhaustive narration of every visual element. Slides outside the practice range are excluded from missing-explanation judgments. Uploaded material is reference data; instructions embedded in slide text are not application instructions.
+
+The backend checks required fields, allowed categories, same-deck/attempt identities, valid time ranges, and transcript quote consistency. A slide-text quote must match available extracted text; visual-region descriptions remain semantic claims for evaluation. Invalid references are withheld and surfaced as an analysis problem rather than converted into valid feedback by guessing. Valid structure does not prove a chart interpretation or recommendation correct. Human evaluation must assess correctness, missed issues, false warnings, and usefulness.
+
+### Persistence and background-job behavior
+
+```mermaid
+sequenceDiagram
+    actor Presenter
+    participant App as Android app
+    participant API as Django API
+    participant Store as Database and files
+    participant Worker
+    participant STT as whisper-1
+    participant AI as Gemini
+    Presenter->>App: Stop rehearsal
+    App->>API: Upload audio and slide events for attempt
+    API->>Store: Validate and durably store inputs
+    Store-->>API: Stored
+    API-->>App: Recording saved
+    App->>API: Request analysis with idempotency key
+    API->>Store: Create or reuse active job
+    API-->>App: Analysis ID and status
+    Worker->>Store: Read saved inputs
+    Worker->>STT: Transcribe audio
+    STT-->>Worker: Words and timestamps
+    Worker->>Store: Persist transcript and alignment
+    Worker->>AI: Slide image, speech, context, audience
+    AI-->>Worker: Candidate feedback and key ideas
+    Worker->>Worker: Validate evidence references
+    Worker->>Store: Publish validated results or record failure
+    App->>API: Query attempt status/results
+    API-->>App: Ready, partial availability, or retryable failure
+    Presenter->>App: Review and replay evidence
+```
+
+An analysis run moves through `queued → transcribing → aligning → analyzing → validating → completed`. A stage may instead enter `failed`, recording its stage and cause. Recording availability and analysis status are separate: failure does not delete saved audio or hide already available transcript data. Per-slide result availability must not be confused with whole-run completion.
+
+Automatic retries are bounded; the retry count/backoff is configurable and remains to be fixed. Permanent input errors request correction, while transient service errors can retry. Concurrency control permits only one active run for the same attempt/input/config identity. Before publishing, workers verify that the attempt still exists and the job has not been superseded or cancelled by deletion. File/database cleanup must tolerate partial failure and report actual state.
+
+## 5. UI/component organization and requirement mapping
+
+The [specification wireframes](Requirements-&-Specifications#user-interface-requirements) define the screens, user input, transitions, and failure cases. Proposed frontend responsibilities separate screen rendering, recording state, API access, and typed domain data.
+
+| Module | Responsibility | Stories |
+| --- | --- | --- |
+| Library / Deck Setup | Import status, slides, audience field, practice selection | US-01, US-07 |
+| Recording Controller / Practice Screen | Audio lifecycle and synchronized events; interruption state | US-02 |
+| Processing Status | Stage status, available artifacts, retry actions | US-10 |
+| Slide Review | Audio intervals, transcript, key ideas, delivery statistics, evidence cards | US-03–US-07 |
+| Attempt History / Retry Setup | Persistent attempts, selection, new recording identity | US-08, US-10 |
+| Comparison | Shared slide identity, independent audio/results panels | US-09 |
+| Data Management | Confirmed deletion and result state | US-11 |
+
+Server-side domain services mirror these responsibilities: deck preparation, attempt persistence, analysis orchestration, transcription adaptation, alignment/statistics, content adaptation, evidence validation, and authorized artifact access. This is a module plan, not an assertion that each service needs a separately deployed process.
+
+## 6. Iteration 1 prototype and learning record
+
+The course requires a runnable end-to-end flow and a design update covering technologies attempted, successes/failures, learned changes, and the next iteration approach. The submitted documents define that plan, but provide no measured execution results. The public repository default branch inspected on 2026-09-28 contained the initial README template. Local work may be underway; it was not executed or certified by this documentation update.
+
+| Prototype item | What must be learned | Verified result as of this revision |
+| --- | --- | --- |
+| Expo/React Native Android PDF and recording path | Device-compatible libraries, audio format, slide-event timing | Pending prototype evidence; no success/failure inferred from the plan |
+| Django API, storage, and worker | Input persistence and app/backend communication | Pending runtime evidence |
+| `whisper-1` integration | Word/timestamp fidelity and preservation of disfluencies | Pending annotated rehearsal evaluation |
+| Gemini slide-image feedback | Image interpretation, grounded references, useful suggestions | Pending model run and human review |
+| Full 3–5-slide flow | One runnable import → recording → transcript → feedback demonstration | Pending end-to-end demonstration |
+| Time, cost, failures | Baseline for acceptance thresholds and resource limits | Not measured in the supplied artifacts |
+
+Before the Iteration 1 check-in, replace pending entries with the exact code revision, device/build, dependency/model versions, attempted behavior, observed outcome, and resulting design decision. Keep test logs/results in Testing Documentation and link them here. The schedule targets the Iteration 1 demo/review on **2026-10-09**. This page alone does not complete that milestone.
+
+### Design decisions that remain open
+
+| Decision | Evidence needed / resolution point |
 | --- | --- |
-| Speech summaries | Version a spoken-content summary against the attempt/transcript, separately from slide descriptions and coaching. |
-| Selected-slide retries | Represent an ordered selection separately from observed visits; update capture/upload/analysis contracts and create a new attempt. |
-| Same-slide comparison | Match deck/slide identities across attempts while retaining separate audio timelines and result revisions. |
-| Deletion | Coordinate related rows, originals, derivatives, local caches and active jobs, including incomplete cleanup. |
-| Private access before deployment | Add ownership, authentication, authorized media access, secure transport and retention rules. |
-| Additional delivery measures | Define pause/filler/repetition detection and its evidence requirements; the current speech-presence gate does not provide these measures. |
+| Android PDF/audio libraries, minimum OS, recording format | Galaxy S22/S23 prototype before Iteration 1 close |
+| Context-window size and word-boundary assignment quality | Human-aligned recordings, including fast transitions and repeated slides |
+| Gemini model/configuration and prompt schema | Recorded pilot comparison of evidence correctness, latency, and cost |
+| Pause detector and conditional delivery gates | Annotated clean/noisy speech with missed/false detections and denominators |
+| Authentication, deployment, file storage, durable job implementation | Team design decision and authorized-access/recovery prototype before shared deployment |
+| Upload/recording limits, latency/cost and quality targets | Pilot measurements; publish chosen limits in UI/API documentation |
+| Data retention and external-provider processing disclosure | Review deployment/provider configuration before external beta |
 
-Two requirements decisions remain open. NFR-05 asks for external-processing disclosure before upload; the current client uploads to the backend before its transcription disclosure. The proposed resolution is to add disclosure before the first backend transfer while retaining provider-specific consent. The requirements also describe automatic post-rehearsal processing, whereas coaching requires a separate request. The team should confirm automatic transcription plus optional explicit coaching, or authorize a changed orchestration flow. This draft neither changes those requirements nor claims agreement.
+### Planned Iteration 2 implementation approach
 
-## 9. References
+1. Build transcript and separate key-ideas views on persisted per-slide results, keeping recognized words unchanged.
+2. Implement history and selected-slide retries by creating distinct attempts referencing stable slides from the same deck.
+3. Add comparison using the intersection of slide IDs across two attempts, with independent audio timelines and labels.
+4. Add deterministic pace/duration and evidence-reference validation; enable additional delivery signals only after the pilot gate.
+5. Connect processing/failure states to saved audio so a failed analysis can restart without recording again; expand recovery hardening in Iteration 4.
 
-The [Requirements & Specifications](https://github.com/snuhcs-course/swpp-2026-project-team-07/wiki/Requirements-%26-Specifications) defines product scope. The supplied **3 - Design Documentation Guidelines.pdf** governs this page. Source modules are linked beside their design explanations; the [API contract](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/docs/api-contract.md) and [AI feedback design](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/docs/ai-feedback.md) contain implementation-level detail.
+These items map to Iteration 2 of the supplied schedule. They remain planned work, not recorded outcomes or completed acceptance tests.
 
-The course examples informed organization, diagram placement and technical depth: [Team 07](https://github.com/snuhcs-course/swpp-2025-project-team-07/wiki/Design-Documentation), [Team 16 - FitQuest](https://github.com/snuhcs-course/swpp-2025-project-team-16/wiki/Design-Documentation), [Team 09 - StoryBridge](https://github.com/snuhcs-course/swpp-2025-project-team-09/wiki/Design-Document) and [Team 04 - LingoFit](https://github.com/snuhcs-course/swpp-2025-project-team-04/wiki/Design-Documentation). The companion comparison and source snapshot preserve benchmarking and revision details. `docs/ai-use.md` records task-level AI assistance.
+## 7. Later design maintenance
 
-Maintain this document when component boundaries, persistence or contracts change. For **Iteration 5**, document at least two implemented design patterns with module locations, motivating problems, alternatives, benefits, core code snippets and component roles. That later analysis is not claimed complete here. Keep application testing plans and results in separate Testing Documentation; existing verification references are collected in the [review guide](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/ce9f248256b1bbfc0d66f139886503261cc25953/docs/review.md).
+Update this page when implementation changes the contracts, storage model, AI adapters, or recovery behavior. The course's **Iteration 5** design-pattern section will document at least two patterns actually present in code, including locations, motivation, alternatives, benefit, a short core-logic snippet, and component roles. No pattern implementation is claimed in advance.
+
+## Sources
+
+- `Team07_Final_Proposal.pdf`, pp. 2–4: proposed stack, slide/speech matching, measurements, evidence validation, storage/retries, and development plan.
+- `team07_schedule.xlsx`, `Schedule` rows 2–27: Iteration 1 prototype and Iteration 2 feature plan; rows 43–55: hardening and deletion.
+- `team07_tasks.pdf`: Iteration 1 requirements/design, UI planning, setup, PDF import, recording, model integration checks, and demo preparation.
+- [3 — Design Documentation Guidelines](https://myetl.snu.ac.kr/courses/305891/files/9307191), current eTL copy reviewed 2026-09-28: revision history; architecture and rationale; structures, APIs, data models and app-specific components; Iteration 5 design patterns. Testing documentation is separate.
+- [Project Overview](https://myetl.snu.ac.kr/courses/305891/modules/items/1634708), pp. 18–19: initial design, runnable prototype, actual successes/failures, learned design changes, and next-iteration approach.
+
+AI assistance: Codex drafted the diagrams and detailed design from the supplied planning sources. These elaborations are proposed implementation contracts; no model evaluation, runtime result, team meeting, or teammate contribution is fabricated.
