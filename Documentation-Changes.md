@@ -16,6 +16,12 @@ Refreshed the revised story template wording; the four stories and substantive c
 
 The existing daily 09:00 Asia/Seoul monitor remains active. This explicit Wiki publication does not enable automatic future pushes.
 
+## 2026-10-09 — Design Documentation Rev.3.0
+
+Published at the user's request from the reviewed Markdown source. Replaced the initial design page with component responsibilities, actual database relationships, API groups, recording/transcription/alignment, independent feedback, frontend state ownership and planned extensions. Uploaded the six approved figures (eight panels), editable sources and matching 11-page PDF; updated the Home entry. Requirements, testing and other project pages remain unchanged.
+
+Codex assisted with drafting, diagrams, source comparison and document checks. The Markdown is authoritative. Verification covered the linked source revisions, Markdown/PDF text parity, approved diagram pixels, local links and page bounds; earlier page-by-page visual review is recorded in the repository's AI-use log. This publication does not establish human technical approval, application/device testing, merged feature work or deployment readiness. Pre-upload disclosure, automatic-processing scope and private-access/deletion requirements remain explicit open issues. The page retains its review-draft label.
+
 ## Monitoring policy
 
 The authorized source monitor runs daily at 09:00 Asia/Seoul. It appends detected changes and before/after evidence to the local Markdown change log. It does not edit Google sources or automatically push to this Wiki. This publication authorization covers the present update; ongoing remote publication would require a separate instruction.
