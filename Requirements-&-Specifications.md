@@ -23,14 +23,13 @@ Version 2.0, 9 October 2026
    - [7.1 Navigation flow](#71-navigation-flow)
    - [7.2 Screen descriptions](#72-screen-descriptions)
 8. [Optional Future Features](#8-optional-future-features)
-9. [Appendix A. Requirement ID changes](#9-appendix-a-requirement-id-changes)
 
 ## 1. Document Revision History
 
 | Version | Date | Key changes |
 | --- | --- | --- |
 | 1.0 | 2026-09-28 | Initial specification: scope, eleven user stories with acceptance criteria, quality requirements and low-fidelity UI flows. |
-| 2.0 | 2026-10-09 | Merged closely related stories into nine mandatory stories in seven functional groups, and added the team's stories on filler words, pauses and student knowledge levels. Added failure and recovery scenarios. Separated automatic transcription from requested AI feedback. Added a competitor comparison table. Replaced text wireframes with Figma screens and navigation flow diagrams. ID changes are listed in Appendix A. |
+| 2.0 | 2026-10-09 | Merged closely related stories into nine mandatory stories in seven functional groups, and added the team's stories on filler words, pauses and student knowledge levels. Added failure and recovery scenarios. Separated automatic transcription from requested AI feedback. Added a competitor comparison table. Replaced text wireframes with Figma screens and navigation flow diagrams. |
 
 ## 2. Project Abstract
 
@@ -84,7 +83,7 @@ Sources: [Microsoft Speaker Coach](https://support.microsoft.com/en-us/powerpoin
 
 ## 5. Functional Requirements
 
-The nine stories in this section describe the mandatory functionality of the final product. Each story uses the Connextra format. Each acceptance criterion uses Given–When–Then and is labeled **Positive** (expected success) or **Negative** (failure or input that is not allowed). Story IDs follow Version 1.0; stories merged into a related story are listed in [Appendix A](#9-appendix-a-requirement-id-changes). The team will select and freeze the user acceptance test (UAT) stories by the end of Iteration 3.
+The nine stories in this section describe the mandatory functionality of the final product. Each story uses the Connextra format. Each acceptance criterion uses Given–When–Then and is labeled **Positive** (expected success) or **Negative** (failure or input that is not allowed). Story IDs follow Version 1.0. The team will select and freeze the user acceptance test (UAT) stories by the end of Iteration 3.
 
 | Functional group | Stories |
 | --- | --- |
@@ -316,8 +315,8 @@ Each requirement below states testable behavior and how the team will verify it.
   *Verification:* human review of clean, contradictory, noisy and ambiguous examples; report missed issues and false warnings with their totals.
 - **NFR-04. Recovery:** Saved audio survives analysis failure. Retries do not create duplicate attempts or duplicate active analysis jobs. Interrupted recordings are marked as interrupted, not as complete.
   *Verification:* interrupt uploads and analysis, send duplicate requests, restart the app, and check saved material and recovery actions.
-- **NFR-05. Privacy and security:** Rehearsals are accessible only to their owner. Provider credentials stay on the server. Before a recording is uploaded for transcription, and again before AI feedback is requested, the app explains which data is sent for external processing, and the user can cancel. Users can delete app-owned data before beta testing begins.
-  *Verification:* test access by another account, inspect the app package and configuration for secrets, cancel each disclosure, and confirm deletion of original and derived data. Review the AI provider's retention terms before beta testing.
+- **NFR-05. Privacy:** The app explains what rehearsal data is uploaded, lets users cancel, and allows deletion of saved rehearsal data.
+  *Verification:* cancel an upload and a feedback request, then confirm that deleting a rehearsal removes its app-owned audio and results.
 - **NFR-06. Compatibility, usability and accessibility:** The agreed Android build runs on Galaxy S22 and S23. Recording, saving, processing and failure states look different from each other. Screens remain usable with large text and with TalkBack.
   *Verification:* complete import, recording, review and recovery tasks on both devices, including permission denial, long text and TalkBack navigation. The minimum Android version will be confirmed during build validation.
 - **NFR-07. Cost and maintainability:** Reopening saved results does not repeat paid analysis. Each processing run records the model version, duration, failed stage and cost where available. Retries reuse successful intermediate results.
@@ -448,20 +447,3 @@ The features below are outside the mandatory scope. The team may adopt them late
 **US-20. Korean rehearsal support.** As a Korean-speaking presenter, I want to review Korean rehearsal speech, so that I can practice in the language of my presentation.
 
 - **AC-20a (proposed).** Given a Korean rehearsal, When I review completed analysis, Then the recognized Korean text is readable and each delivery measure is labeled by what it measures. Quality targets require evaluation before support is claimed.
-
-## 9. Appendix A. Requirement ID changes
-
-Version 2.0 keeps every Version 1.0 behavior. Merged stories keep the lower ID. Wording was edited for readability.
-
-| Version 1.0 | Version 2.0 | Change |
-| --- | --- | --- |
-| US-03, US-04 | US-03 | Merged; AC-04 became AC-03d. |
-| US-08, US-09 | US-08 | Merged; AC-09a and AC-09b became AC-08c and AC-08d. |
-| US-06, AC-06c | US-06, AC-06c, AC-06e | Filler and pause flags are mandatory (AC-06e). AC-06c covers unavailable filler results. Repetition and false-start detection stay conditional. |
-| US-07, AC-07a, AC-07b | US-07 | Also covers students' knowledge level; AC-07a includes the team criterion on confusing language. |
-| AC-05a | AC-05a | Starts from selecting a slide (team criterion on per-slide feedback). |
-| "Automatic post-rehearsal processing" | Section 3 | Transcription is automatic after the data disclosure; AI feedback is generated on request. |
-| All other stories and criteria | Same IDs | Unchanged. |
-| – | AC-06e, AC-07c | Original team criteria (Section 5.8). |
-| – | AC-01c, AC-02c, AC-02d, AC-03c, AC-03e, AC-06d, AC-08e, AC-10c, AC-11c | New failure, cancellation and recovery scenarios; AC-02d restates the Version 1.0 rule on leaving a recording. |
-| – | US-13, US-17 to US-20 | Optional future features (Section 8). |
