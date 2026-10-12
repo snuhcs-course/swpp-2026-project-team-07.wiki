@@ -9,5 +9,6 @@
 - [User-story exercise](Requirements)
 - [TA Feedback](TA-Feedback)
 - [Project Schedule](Project-Schedule)
+- [Daily Standup Meeting Log](Daily-Standup-Meeting-Log)
 - [AI Collaboration](AI-Collaboration)
 - [Documentation Changes](Documentation-Changes)
