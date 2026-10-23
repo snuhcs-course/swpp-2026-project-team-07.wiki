@@ -21,3 +21,12 @@ The existing daily 09:00 Asia/Seoul monitor remains active. This explicit Wiki p
 The authorized source monitor runs daily at 09:00 Asia/Seoul. It appends detected changes and before/after evidence to the local Markdown change log. It does not edit Google sources or automatically push to this Wiki. This publication authorization covers the present update; ongoing remote publication would require a separate instruction.
 
 Future Wiki revisions should note which source changed, what was updated, and any unresolved differences. Preserve previously submitted PDFs and spreadsheet exports as dated historical snapshots.
+
+
+## October 23, 2026: Iteration 2 full document update
+
+Updated Requirements v3.0, Design Rev.3.1 and Testing Documentation, with the full inventory, criterion matrix, supporting records and original teammate reports. Requirements retain their acceptance criteria and record PR31 behavior and Iteration 3 work. Testing retains the measured coverage, mobile shortfalls and separate source-reported results. The original Wiki design and schedule remain available as historical pages. Home/sidebar and the current schedule link are refreshed.
+
+OpenAI Codex prepared and checked the documents and published this update at Injoon's request. No new application tests, acceptance results, code merge or eTL submission are claimed. Current PDFs and the final team AI report remain separate work.
+
+Repository documentation snapshot: [`e75854d`](https://github.com/snuhcs-course/swpp-2026-project-team-07/commit/e75854d8b678c305ad80559ff4daa87a8677428e). Application baseline remains PR31 `c4a3f48`; coverage setup remains the separately published `f0d7148` snapshot.
