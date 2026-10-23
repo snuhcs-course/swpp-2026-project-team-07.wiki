@@ -15,4 +15,6 @@
 - [Project Schedule](Project-Schedule)
 - [Daily Standup Meeting Log](Daily-Standup-Meeting-Log)
 - [AI Collaboration](AI-Collaboration)
+- [AI Collaboration Report – Iteration 2](AI-Collaboration-Report-–-Iteration-2)
+  - [Iteration 2 – Prompt Log](Iteration-2-–-Prompt-Log)
 - [Documentation Changes](Documentation-Changes)
