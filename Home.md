@@ -23,7 +23,7 @@ Team 07 (치르치르): 박서연 · 최재원 · 현주영 · 전인준
 
 ## Current documentation status
 
-Updated November 5, 2026. Repository documentation snapshot: [70b01df](https://github.com/snuhcs-course/swpp-2026-project-team-07/commit/70b01df7b3a257ab875be715866c359add18febf) ([repository PR](https://github.com/snuhcs-course/swpp-2026-project-team-07/pull/50)).
+Updated November 5, 2026. Repository documentation snapshot: [3b3a586](https://github.com/snuhcs-course/swpp-2026-project-team-07/commit/3b3a58681124683ffb9f1e89a16489a7738f0372) ([repository PR](https://github.com/snuhcs-course/swpp-2026-project-team-07/pull/50)).
 
 Requirements and Design v4.0 describe [published v8](https://github.com/snuhcs-course/swpp-2026-project-team-07/releases/tag/outloud-demo-v8-20261103), source `cdb8055`, against Iteration 2 main `7b7ef3b` / PR31 application `c4a3f48`. The release reports a later compatible backend v2.4 grading repair whose patch remains unpushed. Local early-advice and v2.5 performance/audience work remain unreleased. This documentation task changes no application or runtime state.
 
