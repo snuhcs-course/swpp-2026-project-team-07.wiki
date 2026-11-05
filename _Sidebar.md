@@ -16,5 +16,10 @@
 - [Daily Standup Meeting Log](Daily-Standup-Meeting-Log)
 - [AI Collaboration](AI-Collaboration)
 - [AI Collaboration Report – Iteration 2](AI-Collaboration-Report-–-Iteration-2)
-  - [Iteration 2 – Prompt Log](Iteration-2-–-Prompt-Log)
+- [Combined Prompt Log](AI-Collaboration-Prompt-Log)
 - [Documentation Changes](Documentation-Changes)
+
+- [Iteration 3 Evidence](Iteration-3-Evidence)
+- [Hosted Demo](Hosted-Demo)
+- [API Contract](API-Contract)
+- [Presentation Scoring](Presentation-Scoring)

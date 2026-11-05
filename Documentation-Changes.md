@@ -16,7 +16,7 @@ Refreshed the revised story template wording; the four stories and substantive c
 
 The existing daily 09:00 Asia/Seoul monitor remains active. This explicit Wiki publication does not enable automatic future pushes.
 
-## Monitoring policy
+## Historical monitoring policy — recorded September 2026
 
 The authorized source monitor runs daily at 09:00 Asia/Seoul. It appends detected changes and before/after evidence to the local Markdown change log. It does not edit Google sources or automatically push to this Wiki. This publication authorization covers the present update; ongoing remote publication would require a separate instruction.
 
@@ -30,3 +30,17 @@ Updated Requirements v3.0, Design Rev.3.1 and Testing Documentation, with the fu
 OpenAI Codex prepared and checked the documents and published this update at Injoon's request. No new application tests, acceptance results, code merge or eTL submission are claimed. Current PDFs and the final team AI report remain separate work.
 
 Repository documentation snapshot: [`e75854d`](https://github.com/snuhcs-course/swpp-2026-project-team-07/commit/e75854d8b678c305ad80559ff4daa87a8677428e). Application baseline remains PR31 `c4a3f48`; coverage setup remains the separately published `f0d7148` snapshot.
+
+## November 5, 2026: Iteration 3 reconciliation draft
+
+Prepared local Requirements and Design v4.0, supporting API/scoring/hosting/testing references, dated evidence and one combined prompt log. The documents distinguish main, published v8, the later release-reported backend repair and unreleased candidates. Existing acceptance criteria, original attribution, dated test reports and historical exports are retained. Previous prompt-log paths preserve their anchors through compatibility indexes.
+
+OpenAI Codex prepared the documents and performed documentation checks with independent AI review. Verification details remain in the [combined prompt log](AI-Collaboration-Prompt-Log#iteration-3-documentation-reconciliation-20261105). No publication, application integration, deployment, new provider/device run, human acceptance, PDF export or submission is claimed. This entry describes a draft update; earlier entries describe their original publications.
+
+## November 5, 2026: Iteration 3 documentation publication
+
+Updated Requirements and Design v4.0, current supporting references, navigation, dated evidence and the combined prompt log. Earlier iteration labels, acceptance criteria, attribution, reports, exports and frozen history retain their original status. The earlier November 5 draft entry records preparation before publication.
+
+Repository documentation snapshot: [70b01df](https://github.com/snuhcs-course/swpp-2026-project-team-07/commit/70b01df7b3a257ab875be715866c359add18febf); [repository PR](https://github.com/snuhcs-course/swpp-2026-project-team-07/pull/50). Application main remains at the documented Iteration 2 baseline; this documentation publication does not merge application code. The old Iteration 2 Wiki prompt-log URL now preserves legacy anchors through an index to the combined log after checking the original Wiki prompts are retained.
+
+OpenAI Codex prepared and checked this update, including independent AI review. No application/provider/device/deployment run, human product acceptance, PDF export or eTL submission is claimed. Current runtime and local-candidate status remain bounded by the cited dated evidence.

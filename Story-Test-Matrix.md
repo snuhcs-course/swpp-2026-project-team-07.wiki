@@ -1,12 +1,30 @@
 # Story-to-Test Matrix
 
-Reported bugs are scheduled for Iteration 3 follow-up. Numerical performance, recognition, feedback-quality and cost targets will come from Iteration 3 pilot measurements; owners, exact dates and target values remain unset.
+## Iteration 3 status — November 5, 2026
 
-Updated October 23, 2026 · Acceptance-criteria baseline: repository v2.0 (October 9); current requirements: v3.0 (October 23). PR31 case links point to `f1af9dd`; merged-main CI ran `c4a3f48`.
+[Requirements v4.0](Requirements-&-Specifications) retains the acceptance criteria. The [dated evidence reconciliation](Iteration-3-Evidence) adds published v8, later reported backend recovery and unreleased candidate statuses without changing the historical criterion evidence below.
+
+| Criteria / area | Additional evidence and remaining acceptance |
+| --- | --- |
+| AC-01 / settings | V8 later phone smoke covers one new PDF, ten-minute/General defaults and restart persistence. Malformed-PDF/tablet findings and broader input cases remain separate. |
+| AC-02 / capture | Released Redo lifecycle repair and one human English/Korean recording are bounded evidence. Repeated-visit and OS-interruption acceptance still need their own cases; AC-02d stop/save/discard remains incomplete. |
+| AC-03 / playback and summaries | Published precise seeking preserves play/pause and source intervals; phone smoke confirms limited playback/transcript persistence. Spoken-summary criteria remain open. |
+| AC-05–07 / analysis | V7 details/labels and v8 targeted recovery are released. Reported v2.4 repairs one ten-slide grading failure; quality, language consistency and human usefulness remain incomplete. |
+| AC-08 / retakes | First-Redo repair is included in the demo. Keep/Overwrite remains partial coverage of full two-attempt comparison and selected-slide checklist requirements. |
+| AC-10 / recovery | Targeted feedback Retry/Update is available in v8. Compact UI omits older upload/transcription retry tools; do not mark that complete recovery surface accepted. |
+| AC-11 / NFR-05 | Full deletion and pre-upload rehearsal disclosure remain incomplete. Hide/Undo and post-upload transcription consent do not fulfill them. |
+| NFR-02 / NFR-06 | Local v2.5 performance checks remain unreleased; older-build navigation/large-text/TalkBack reports require exact-build retests. |
+
+
+## Historical October 23 evidence
+
+Reported bugs were scheduled for Iteration 3 follow-up. Numerical performance, recognition, feedback-quality and cost targets will come from Iteration 3 pilot measurements; owners, exact dates and target values remain unset.
+
+Updated October 23, 2026 · Acceptance-criteria baseline: repository v2.0 (October 9); requirements at that snapshot: v3.0 (October 23). PR31 case links point to `f1af9dd`; merged-main CI ran `c4a3f48`.
 
 [CI](https://github.com/snuhcs-course/swpp-2026-project-team-07/actions/runs/39344748984) passed 548 mobile and 554 PostgreSQL backend tests. The rows below distinguish automated evidence from remaining acceptance checks. The final-product requirements do not mean every feature is due in Iteration 2. The team has not recorded acceptance from these automated results.
 
-Use this page to choose increment scope and record manual/quality results. [Teammate findings](Testing-Supporting-Records#jaewon-galaxy-s22-findings) add device observations and proposals; exact builds, complete case evidence and final retests remain incomplete. See [Testing Documentation](Testing-Documentation) for execution records.
+Use this page to choose increment scope and record manual/quality results. [Teammate findings](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jaewon-galaxy-s22-findings) add device observations and proposals; exact builds, complete case evidence and final retests remain incomplete. See [Testing Documentation](Testing-Documentation) for execution records.
 
 ## B09 Follow-up (Tested October 20; Published October 21)
 
@@ -38,7 +56,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Acceptance status: Partial evidence; reported device failure JY01 needs a fix/retest.
 - [Requirement source](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/f1af9dd9737e2ac9adbe8a45186f0e2722863e60/docs/requirements-and-specifications.md#L108)
 
-- Device evidence: JY01 records two malformed-PDF upload HTTP 500 responses on Galaxy Tab S7 FE. Raw log/input and controlled-error regression/retest remain missing. [Record](Testing-Supporting-Records#jooyoung-pdf-upload-failure).
+- Device evidence: JY01 records two malformed-PDF upload HTTP 500 responses on Galaxy Tab S7 FE. Raw log/input and controlled-error regression/retest remain missing. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jooyoung-pdf-upload-failure).
 
 <details>
 <summary>Linked tests</summary>
@@ -69,7 +87,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Acceptance status: Evidence present.
 - [Requirement source](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/f1af9dd9737e2ac9adbe8a45186f0e2722863e60/docs/requirements-and-specifications.md#L123)
 
-- Device evidence: JJ02 raises backward-visit alignment concerns; SY01 records indistinguishable first/return visits. Retest recorded timestamps and displayed visits. Disabling backward navigation remains a proposal. [Record](Testing-Supporting-Records#jaewon-galaxy-s22-findings).
+- Device evidence: JJ02 raises backward-visit alignment concerns; SY01 records indistinguishable first/return visits. Retest recorded timestamps and displayed visits. Disabling backward navigation remains a proposal. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jaewon-galaxy-s22-findings).
 
 <details>
 <summary>Linked tests</summary>
@@ -130,7 +148,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Acceptance status: Evidence present.
 - [Requirement source](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/f1af9dd9737e2ac9adbe8a45186f0e2722863e60/docs/requirements-and-specifications.md#L146)
 
-- Device evidence: SY02 records inconsistent Play controls; SY04 records intermittent audio with a blank screen, not reproduced in the later investigation. [Record](Testing-Supporting-Records#seoyeon-phone-observations).
+- Device evidence: SY02 records inconsistent Play controls; SY04 records intermittent audio with a blank screen, not reproduced in the later investigation. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#seoyeon-phone-observations).
 
 <details>
 <summary>Linked tests</summary>
@@ -162,7 +180,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Acceptance status: Evidence present.
 - [Requirement source](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/f1af9dd9737e2ac9adbe8a45186f0e2722863e60/docs/requirements-and-specifications.md#L154)
 
-- Device evidence: SY01 records indistinguishable first/return visits in the transcript view. A final-build personal retest is not retained. [Record](Testing-Supporting-Records#seoyeon-phone-observations).
+- Device evidence: SY01 records indistinguishable first/return visits in the transcript view. A final-build personal retest is not retained. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#seoyeon-phone-observations).
 
 <details>
 <summary>Linked tests</summary>
@@ -344,7 +362,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Acceptance status: Partial evidence.
 - [Requirement source](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/f1af9dd9737e2ac9adbe8a45186f0e2722863e60/docs/requirements-and-specifications.md#L221)
 
-- Device evidence: JJ02 concerns slide/transcript alignment during backward visits; no measured per-slide duration failure was supplied. Keep the timing check open. [Record](Testing-Supporting-Records#jaewon-galaxy-s22-findings).
+- Device evidence: JJ02 concerns slide/transcript alignment during backward visits; no measured per-slide duration failure was supplied. Keep the timing check open. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jaewon-galaxy-s22-findings).
 
 <details>
 <summary>Linked tests</summary>
@@ -378,7 +396,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Acceptance status: Evidence present.
 - [Requirement source](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/f1af9dd9737e2ac9adbe8a45186f0e2722863e60/docs/requirements-and-specifications.md#L238)
 
-- Device evidence: JY04 records Rerecord playing audio on a valid PDF. Its relation to B09 is unconfirmed; keep separate until reproduced. [Record](Testing-Supporting-Records#jooyoung-pdf-upload-failure).
+- Device evidence: JY04 records Rerecord playing audio on a valid PDF. Its relation to B09 is unconfirmed; keep separate until reproduced. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jooyoung-pdf-upload-failure).
 
 <details>
 <summary>Linked tests</summary>
@@ -493,12 +511,12 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 
 ### AC-11a: Cancel or confirm deletion (Positive)
 
-- Existing tests: PDF service removal only. Presentation Hide/Undo tests are pending ([H04–H05](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/284f2283dac7e3f4341d52738de715968971e849/docs/mobile-zero-coverage-test-specs.md#h-home-screen)).
+- Existing tests: PDF service removal only. Presentation Hide/Undo tests are pending ([H04–H05](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/mobile-zero-coverage-test-specs.md#h-home-screen)).
 - Remaining: Implement and test full attempt/audio/result deletion in Iteration 3.
 - Acceptance status: Implementation/spec gap.
 - [Requirement source](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/f1af9dd9737e2ac9adbe8a45186f0e2722863e60/docs/requirements-and-specifications.md#L282)
 
-- Device evidence: JJ04 records stale display numbering after deletion. This report does not establish complete data removal or identity corruption. [Record](Testing-Supporting-Records#jaewon-galaxy-s22-findings).
+- Device evidence: JJ04 records stale display numbering after deletion. This report does not establish complete data removal or identity corruption. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jaewon-galaxy-s22-findings).
 
 <details>
 <summary>Linked tests</summary>
@@ -509,7 +527,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 
 ### AC-11b: Delete a deck with several attempts (Positive)
 
-- Existing tests: PDF service removal only. Presentation Hide/Undo tests are pending ([H04–H05](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/284f2283dac7e3f4341d52738de715968971e849/docs/mobile-zero-coverage-test-specs.md#h-home-screen)).
+- Existing tests: PDF service removal only. Presentation Hide/Undo tests are pending ([H04–H05](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/mobile-zero-coverage-test-specs.md#h-home-screen)).
 - Remaining: Implement and test full presentation deletion, including its attempts and media, in Iteration 3.
 - Acceptance status: Implementation/spec gap.
 - [Requirement source](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/f1af9dd9737e2ac9adbe8a45186f0e2722863e60/docs/requirements-and-specifications.md#L286)
@@ -523,7 +541,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 
 ### AC-11c: Deletion cannot finish (Negative)
 
-- Existing tests: PDF service removal only. Presentation Hide/Undo tests are pending ([H04–H05](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/284f2283dac7e3f4341d52738de715968971e849/docs/mobile-zero-coverage-test-specs.md#h-home-screen)).
+- Existing tests: PDF service removal only. Presentation Hide/Undo tests are pending ([H04–H05](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/mobile-zero-coverage-test-specs.md#h-home-screen)).
 - Remaining: Implement and test recovery from incomplete data deletion in Iteration 3.
 - Acceptance status: Implementation/spec gap.
 - [Requirement source](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/f1af9dd9737e2ac9adbe8a45186f0e2722863e60/docs/requirements-and-specifications.md#L290)
@@ -543,7 +561,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Remaining: Check Save/clear/conflicts on the phone and stale-result handling.
 - Acceptance status: Partial evidence.
 
-- Device evidence: JJ03 raises visibility/optionality concerns for duration and audience controls. Existing persistence tests do not verify phone discoverability. [Record](Testing-Supporting-Records#jaewon-galaxy-s22-findings).
+- Device evidence: JJ03 raises visibility/optionality concerns for duration and audience controls. Existing persistence tests do not verify phone discoverability. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jaewon-galaxy-s22-findings).
 
 <details>
 <summary>Linked tests</summary>
@@ -559,7 +577,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Remaining: Check graph/image-only slides and access to long cues on the phone.
 - Acceptance status: Partial evidence.
 
-- Device evidence: Seoyeon observed cues working after initial failures on October 15. This confirms limited display behavior, not cue usefulness or an all-flow pass. [Record](Testing-Supporting-Records#seoyeon-phone-observations).
+- Device evidence: Seoyeon observed cues working after initial failures on October 15. This confirms limited display behavior, not cue usefulness or an all-flow pass. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#seoyeon-phone-observations).
 
 <details>
 <summary>Linked tests</summary>
@@ -575,7 +593,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Remaining: Check correction, sync and refreshed advice/scores; resolve the recorded admission race.
 - Acceptance status: Partial evidence.
 
-- Device evidence: SY03 records inaccessible recognition choices for “Tajumulco”; exact installed build and final personal retest are missing. [Record](Testing-Supporting-Records#seoyeon-phone-observations).
+- Device evidence: SY03 records inaccessible recognition choices for “Tajumulco”; exact installed build and final personal retest are missing. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#seoyeon-phone-observations).
 
 <details>
 <summary>Linked tests</summary>
@@ -607,7 +625,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Remaining: Check a spoken answer, reopening and provider failures. Have a human judge question/follow-up relevance.
 - Acceptance status: Partial evidence.
 
-- Device evidence: SY06 records offline/unavailable Q&A; SY07 records a blank screen when swiping to an unfinished question. Service conditions and recovery need retest. [Record](Testing-Supporting-Records#seoyeon-phone-observations).
+- Device evidence: SY06 records offline/unavailable Q&A; SY07 records a blank screen when swiping to an unfinished question. Service conditions and recovery need retest. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#seoyeon-phone-observations).
 
 <details>
 <summary>Linked tests</summary>
@@ -626,7 +644,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Remaining: Check preservation through retakes, corrections, failures and restart on the phone.
 - Acceptance status: Check needed.
 
-- Device evidence: JJ02/SY01 concern visit association/display; JJ04 concerns display numbering. The reports do not establish lost saved data or changed presentation identity. [Record](Testing-Supporting-Records#jaewon-galaxy-s22-findings).
+- Device evidence: JJ02/SY01 concern visit association/display; JJ04 concerns display numbering. The reports do not establish lost saved data or changed presentation identity. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jaewon-galaxy-s22-findings).
 
 <details>
 <summary>Linked tests</summary>
@@ -642,7 +660,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Remaining: Set response-time targets from Iteration 3 pilot measurements on the target devices.
 - Acceptance status: Check needed.
 
-- Device evidence: JJ01 records Home/transition stutter; JY02/JY05 record lag and unresponsive controls around the upload error. No latency/FPS threshold measurement or causal isolation was supplied. [Record](Testing-Supporting-Records#jooyoung-pdf-upload-failure).
+- Device evidence: JJ01 records Home/transition stutter; JY02/JY05 record lag and unresponsive controls around the upload error. No latency/FPS threshold measurement or causal isolation was supplied. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jooyoung-pdf-upload-failure).
 
 <details>
 <summary>Linked tests</summary>
@@ -672,7 +690,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Remaining: Check real worker termination and Android interruptions.
 - Acceptance status: Check needed.
 
-- Device evidence: JY01 records unhandled upload errors; JY03–JY05 record later upload/retry/input symptoms. A shared cause and recovery pass remain unconfirmed. [Record](Testing-Supporting-Records#jooyoung-pdf-upload-failure).
+- Device evidence: JY01 records unhandled upload errors; JY03–JY05 record later upload/retry/input symptoms. A shared cause and recovery pass remain unconfirmed. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jooyoung-pdf-upload-failure).
 
 <details>
 <summary>Linked tests</summary>
@@ -702,7 +720,7 @@ B09 adds five regressions for first Redo, repeated retakes/timer wiring, cancell
 - Remaining: Record target-device checks with large text and TalkBack. Prior agent phone checks have a narrower scope.
 - Acceptance status: Check needed.
 
-- Device evidence: JJ05 proposes a UI consistency pass; JJ06 proposes tutorial/help onboarding. SY02/SY05 report control/navigation issues. Proposals do not change the current acceptance criteria. [Record](Testing-Supporting-Records#jaewon-galaxy-s22-findings).
+- Device evidence: JJ05 proposes a UI consistency pass; JJ06 proposes tutorial/help onboarding. SY02/SY05 report control/navigation issues. Proposals do not change the current acceptance criteria. [Record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jaewon-galaxy-s22-findings).
 
 <details>
 <summary>Linked tests</summary>

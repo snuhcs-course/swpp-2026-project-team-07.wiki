@@ -1,5 +1,13 @@
 # AI collaboration
 
+Updated November 5, 2026. Repository snapshot: [70b01df](https://github.com/snuhcs-course/swpp-2026-project-team-07/commit/70b01df7b3a257ab875be715866c359add18febf).
+
+The [combined prompt log](AI-Collaboration-Prompt-Log) is the single active record for all iterations. Earlier iteration labels and authorship remain as recorded; dates do not assign an iteration. [Reporting guidance](AI-Collaboration-Guide) retains separate iteration reports and distinguishes AI work, agent-operated checks and human edits/testing/approval. Earlier log URLs remain compatibility indexes.
+
+For this update, OpenAI Codex reconciled Design/Requirements v4.0 with GitHub source/releases/issues, prepared supporting documentation and the Wiki update, and consolidated source records without rewriting quoted prompts. Application/provider/device/deployment state was not changed. The [task entry](AI-Collaboration-Prompt-Log#iteration-3-documentation-reconciliation-20261105) records actual prompts, corrections, checks and review limits. Existing human and AI evidence retain their own dates. Documentation publication does not establish human product acceptance.
+
+## Historical initial disclosure
+
 Updated 2026-09-23. This is an initial disclosure based on available records, not a complete team-wide or end-of-iteration report.
 
 ## Available contributions

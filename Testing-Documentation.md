@@ -1,8 +1,14 @@
 # Testing Documentation
 
+## Iteration 3 evidence update — November 5, 2026
+
+The [dated reconciliation](Iteration-3-Evidence) separates main/PR31, published v8, the release-reported backend v2.4 repair and unreleased local candidates. The published demo includes first-Redo repair, selected PR34 UI, combined v7 fixes and targeted v8 recovery. Earlier statements below that B09 remains unmerged describe main administration, not absence from the demo.
+
+The October coverage percentages and teammate reports below remain unchanged historical evidence. V8 release checks and the later English/Korean phone smoke cover bounded operational cases; no current coverage measurement, full UAT, calibrated scoring or human usefulness acceptance is claimed. This documentation task ran documentation checks only.
+
 Team 07 · Iteration 2 · October 23, 2026
 
-[Test Inventory](Test-Inventory) lists test files. [Story-to-Test Matrix](Story-Test-Matrix) maps tests to acceptance criteria.
+[Test Inventory](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/test-inventory.md) lists test files. [Story-to-Test Matrix](Story-Test-Matrix) maps tests to acceptance criteria.
 
 ## 1. Test Responsibility & Schedule (Iteration 2)
 
@@ -41,7 +47,7 @@ Test recording timelines, speech-to-slide alignment, PDF/audio storage, evidence
 | Backend logic and services | `backend/rehearsals/services/**/*.py`, plus `models.py`, `limits.py` and `tasks.py` under `backend/rehearsals/` | 85% / 75% | Evidence validation, scoring and persistence errors can corrupt feedback or saved results. |
 | Backend API and runtime | Remaining application Python under `backend/` | 80% / 70% | Request/error paths need strong checks; configuration and operational paths need extra setup. |
 
-Include untested files at zero coverage, including application code replaced by mocks. Exclude dependencies, build output, generated native projects, type declarations, tests/helpers and generated schema migrations. Include handwritten repair logic and mixed schema/data migrations. The [file-scope record](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/testing-evidence/coverage-2026-10-22.json) lists exact inclusions/exclusions.
+Include untested files at zero coverage, including application code replaced by mocks. Exclude dependencies, build output, generated native projects, type declarations, tests/helpers and generated schema migrations. Include handwritten repair logic and mixed schema/data migrations. The [file-scope record](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/coverage-2026-10-22.json) lists exact inclusions/exclusions.
 
 Calculate group coverage from summed covered/total counts across files. Use the union of unit/integration execution so shared lines count once. c8 uses V8 line/block metrics; coverage.py uses statement/branch metrics.
 
@@ -118,7 +124,7 @@ Each component directory receives `coverage/groups.json` and `coverage/groups.ht
 
 B09's separate fix branch is excluded from these test counts and coverage results.
 
-**Environment:** macOS, Node.js 24.20.0, Python 3.12.13, PostgreSQL 16-alpine. Commands: the coverage blocks above. [Configuration hashes and file scope](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/testing-evidence/coverage-2026-10-22.json) identify the measured setup.
+**Environment:** macOS, Node.js 24.20.0, Python 3.12.13, PostgreSQL 16-alpine. Commands: the coverage blocks above. [Configuration hashes and file scope](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/coverage-2026-10-22.json) identify the measured setup.
 
 | Suite | Passed | Failed | Skipped |
 | --- | --- | --- | --- |
@@ -129,36 +135,36 @@ Percentages: **line / branch**.
 
 | Component | Frameworks | Target | Actual | Date | Command / Report |
 | --- | --- | --- | --- | --- | --- |
-| Mobile logic and storage | Node; mocks/fakes; c8 | 85% / 75% | 80.73% / 86.26%; **Fail: lines** | 2026-10-22 | `npm run test:coverage`; [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/testing-evidence/mobile-native-coverage-2026-10-22.jpg) |
-| Mobile screens and components | Node; React test renderer; native loaders; c8 | 70% / 60% | 61.78% / 70.89%; **Fail: lines** | 2026-10-22 | `npm run test:coverage`; [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/testing-evidence/mobile-native-coverage-2026-10-22.jpg) |
-| Backend logic and services | Django; `unittest.mock`; coverage.py | 85% / 75% | 94.67% / 87.84%; **Pass** | 2026-10-22 | `python -m coverage run manage.py test --noinput`; [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/testing-evidence/backend-native-coverage-2026-10-22.jpg) |
-| Backend API and runtime | Django/DRF; `unittest.mock`; coverage.py | 80% / 70% | 87.62% / 78.00%; **Pass** | 2026-10-22 | `python -m coverage run manage.py test --noinput`; [report](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/testing-evidence/backend-native-coverage-2026-10-22.jpg) |
+| Mobile logic and storage | Node; mocks/fakes; c8 | 85% / 75% | 80.73% / 86.26%; **Fail: lines** | 2026-10-22 | `npm run test:coverage`; [report](https://raw.githubusercontent.com/snuhcs-course/swpp-2026-project-team-07/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/mobile-native-coverage-2026-10-22.jpg) |
+| Mobile screens and components | Node; React test renderer; native loaders; c8 | 70% / 60% | 61.78% / 70.89%; **Fail: lines** | 2026-10-22 | `npm run test:coverage`; [report](https://raw.githubusercontent.com/snuhcs-course/swpp-2026-project-team-07/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/mobile-native-coverage-2026-10-22.jpg) |
+| Backend logic and services | Django; `unittest.mock`; coverage.py | 85% / 75% | 94.67% / 87.84%; **Pass** | 2026-10-22 | `python -m coverage run manage.py test --noinput`; [report](https://raw.githubusercontent.com/snuhcs-course/swpp-2026-project-team-07/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/backend-native-coverage-2026-10-22.jpg) |
+| Backend API and runtime | Django/DRF; `unittest.mock`; coverage.py | 80% / 70% | 87.62% / 78.00%; **Pass** | 2026-10-22 | `python -m coverage run manage.py test --noinput`; [report](https://raw.githubusercontent.com/snuhcs-course/swpp-2026-project-team-07/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/backend-native-coverage-2026-10-22.jpg) |
 
 **Mobile coverage report (c8)**
 
-![Mobile c8 coverage report, October 22](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/testing-evidence/mobile-native-coverage-2026-10-22.jpg)
+![Mobile c8 coverage report, October 22](https://raw.githubusercontent.com/snuhcs-course/swpp-2026-project-team-07/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/mobile-native-coverage-2026-10-22.jpg)
 
 **Backend coverage report (coverage.py)**
 
-![Backend coverage.py report, October 22](https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/testing-evidence/backend-native-coverage-2026-10-22.jpg)
+![Backend coverage.py report, October 22](https://raw.githubusercontent.com/snuhcs-course/swpp-2026-project-team-07/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/backend-native-coverage-2026-10-22.jpg)
 
 Screenshots show whole-component totals; the table separates architectural groups. The backend headline, 92.05%, combines statement and branch opportunities.
 
 **Shortfall:** mobile tests leave feedback/media hooks and parts of Home/AppShell/Upload unexecuted. Add tests for these paths and rerun coverage. Mobile coverage exited 1; backend coverage exited 0.
 
-Type checking, Android JavaScript export, backend system/migration checks, collector validation and three coverage-tool tests passed. Lint reported one existing warning. The export verifies JavaScript bundling; device behavior requires phone tests. [Earlier CI and detailed test records](Testing-Supporting-Records).
+Type checking, Android JavaScript export, backend system/migration checks, collector validation and three coverage-tool tests passed. Lint reported one existing warning. The export verifies JavaScript bundling; device behavior requires phone tests. [Earlier CI and detailed test records](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md).
 
 #### Additional focused checks
 
-A separate October 22 run on `f1af9dd` reports **456 backend passes, 19 PostgreSQL-dependent skips under SQLite, and 477 client passes**, with zero failures/errors. Its narrower scopes, tools and targets differ from the full-suite run above. Companion logs/reports were not supplied. [Focused-run results and limits](Testing-Supporting-Records#seoyeon-focused-automated-checks).
+A separate October 22 run on `f1af9dd` reports **456 backend passes, 19 PostgreSQL-dependent skips under SQLite, and 477 client passes**, with zero failures/errors. Its narrower scopes, tools and targets differ from the full-suite run above. Companion logs/reports were not supplied. [Focused-run results and limits](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#seoyeon-focused-automated-checks).
 
 ## 3. AI Module Testing (starting from Iteration 3)
 
-To be completed in Iteration 3.
+Available Iteration 3 evidence is listed in the [reconciliation](Iteration-3-Evidence). Automated provider mocks test source references, failure states, retries and arithmetic; they do not establish semantic correctness. One human microphone smoke and synthetic candidate checks are separate evidence. Full AI evaluation must record language, source/build, sample size, supported/unsupported suggestions, missed issues, unavailable results, repeat-score consistency and human usefulness. Numerical thresholds, owners and dates remain unset.
 
 ## 4. Acceptance Testing (starting from Iteration 3)
 
-Plan to be completed in Iteration 3; results in Iteration 4.
+Use the unchanged acceptance criteria and [Story-to-Test Matrix](Story-Test-Matrix) to record each case's build, device/OS, tester, steps, expected/actual result and evidence. Prioritize import/settings, recording and repeated visits, disclosure timing, playback/precise seeking, Redo/Keep/Overwrite, recovery and restart persistence, Q&A, large text and TalkBack. Keep incomplete deletion, spoken summaries, full comparison and stop/save/discard criteria open. The later phone smoke is partial evidence; complete acceptance and an Iteration 4 results set have not been established.
 
 ## 5. Alpha & Beta Testing (Iteration 5)
 
@@ -174,10 +180,10 @@ All four members check import/settings, recording/transcription, feedback/eviden
 
 | Contributor | Test date (2026) | Device | Recorded outcome |
 | --- | --- | --- | --- |
-| Injoon | October 19 | Galaxy S25 | [B01–B09](Testing-Supporting-Records#october-19-manual-testing): nine walkthrough findings. |
-| Jaewon (JJ) | Not recorded | Galaxy S22 | [JJ01–JJ06](Testing-Supporting-Records#jaewon-galaxy-s22-findings): navigation/alignment/setup/numbering observations and UI/onboarding proposals. |
-| Jooyoung | October 23 | Galaxy Tab S7 FE | [JY01–JY05](Testing-Supporting-Records#jooyoung-pdf-upload-failure): two PDF-upload HTTP 500 responses with a surrogate-character encoding error, plus related UI/retry observations. |
-| Seoyeon | October 15–16 | Phone model not recorded | [SY01–SY07](Testing-Supporting-Records#seoyeon-phone-observations): cues and short playback/transcription worked after initial failures; visit display, controls, corrections, playback and Q&A had reported issues. |
+| Injoon | October 19 | Galaxy S25 | [B01–B09](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#october-19-manual-testing): nine walkthrough findings. |
+| Jaewon (JJ) | Not recorded | Galaxy S22 | [JJ01–JJ06](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jaewon-galaxy-s22-findings): navigation/alignment/setup/numbering observations and UI/onboarding proposals. |
+| Jooyoung | October 23 | Galaxy Tab S7 FE | [JY01–JY05](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jooyoung-pdf-upload-failure): two PDF-upload HTTP 500 responses with a surrogate-character encoding error, plus related UI/retry observations. |
+| Seoyeon | October 15–16 | Phone model not recorded | [SY01–SY07](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#seoyeon-phone-observations): cues and short playback/transcription worked after initial failures; visit display, controls, corrections, playback and Q&A had reported issues. |
 
 Exact installed builds and Android versions are unrecorded; per-case evidence is incomplete. Jooyoung's log/video/input PDF are referenced but were not supplied; the causal link between the upload failure and later UI symptoms needs investigation. No complete personal retest of Seoyeon's fixes is recorded. Jaewon's backward-navigation restriction and onboarding suggestions remain proposals.
 
