@@ -19,7 +19,7 @@
 
 ## 2. Prompt history
 
-The [full verbatim prompt log (Wiki)](https://github.com/snuhcs-course/swpp-2026-project-team-07/wiki/Iteration-2-%E2%80%93-Prompt-Log) and [repository copy](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/codex/ai-development-sessions/docs/ai-collaboration-prompts-iteration-2.md) preserve our original requests.
+The [full verbatim prompt log (Wiki)](https://github.com/snuhcs-course/swpp-2026-project-team-07/wiki/Iteration-2-%E2%80%93-Prompt-Log) and [repository copy](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/4b5ac7becfaf342bba90c3b8b9d76b4138a6b5ee/docs/ai-collaboration-prompts-iteration-2.md) preserve our original requests.
 
 ## 3. What AI did well
 
