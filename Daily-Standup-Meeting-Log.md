@@ -158,7 +158,7 @@ No named owners or deadlines were recorded for these discussion items.
 | Make UI/UX design | Full app-wide design; minimal design philosophy and PDF previews. | 2026-10-14 (Wednesday) | 주영, 재원, 인준 |
 | Implement UI/UX | Implementation task; further requirements were not recorded. | 2026-10-15 (Thursday) | Not recorded |
 | Improve transcription (“Wispr Improvement” in the notes) | Before-and-after improvement report; transcript cleanup such as `영점영오 → 0.05`; investigate the listed approaches. | 2026-10-16 (Friday) | 서연, 인준 |
-| Improve PDF-based AI feedback | Decide the types of AI feedback; consult the [existing AI feedback requirements](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/main/docs/ai-feedback.md#L106-L136). | 2026-10-16 (Friday) | 서연 |
+| Improve PDF-based AI feedback | Decide the types of AI feedback; consult the [existing AI feedback requirements](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/42c2154a54e209f4c9e931fd4db5777d6816c3d6/docs/ai-feedback.md#L106-L136). | 2026-10-16 (Friday) | 서연 |
 | Prepare midterm slides | Further requirements were not recorded. | 2026-10-19 (Monday) | All |
 | Review `AGENTS.md` | Review the [repository's agent instructions](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/main/AGENTS.md). | 2026-10-19 (Monday) | All |
 
