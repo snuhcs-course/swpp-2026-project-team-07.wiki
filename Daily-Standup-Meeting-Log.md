@@ -317,13 +317,69 @@ Updated October 17 using the user's corrections and repository checks. Individua
 - **Presentation due:** Monday, October 19, 2026.
 - **Source:** User-supplied meeting notes and corrections, supplemented by the October 17 PR/source check.
 
+
+### Iteration 3 Kickoff — October 31
+
+#### Participants and objective
+
+  * Time / location: 2026-10-31 / Zoom
+  * Participants: Injoon, Jaewon, Jooyoung, Seoyeon
+  * Objective: Plan the Heuristic Evaluation (HE) build, in-class evaluation, follow-up fixes and Iteration 3 submissions.
+
+#### Agenda
+
+  * Assign backend and UI work for the HE build.
+  * Prepare and freeze a testable app build.
+  * Conduct the in-class Heuristic Evaluation.
+  * Fix high-severity issues and prepare submission documents.
+
+#### Notes
+
+  * The timeline assigns Injoon and JooYoung to Iteration 3 work on branches. Specific tasks were not recorded.
+  * Seoyeon is assigned backend work for the HE APK; Jaewon is assigned UI work for the HE APK.
+  * The HE build plan includes bringing up the backend with Docker and making AI evaluation work end to end in the app.
+  * UI fixes are to be made against the 10 usability heuristics.
+  * Preparation for testing from a phone includes dummy data and test accounts, a server reachable from evaluation devices, an evaluator account sheet, a release APK and zip submission, and installation on a team device.
+  * The schedule calls for freezing `main` as the HE build by end of day November 2, submitting a testable APK to eTL by 23:59 on November 3, and conducting the in-class evaluation on November 4.
+  * After the evaluation, the team plans to fix severity 3–4 issues on branches and draft documents.
+  * Iteration 3 submissions listed for November 6 are Requirements and Specifications (PDF), Project Schedule (XLSX), Heuristic Evaluation (XLSX), AI Collaboration Report (PDF), Testing Documentation (PDF), and Design Documents (PDF).
+
+#### Decisions
+
+Issue  | Resolution / agreed next step
+--- | ---
+HE APK preparation  | Prepare backend and AI evaluation for end-to-end use in the app, and make UI fixes against the 10 heuristics.
+Build readiness  | Freeze `main` as the HE build by end of day November 2.
+Heuristic Evaluation  | Submit a testable APK to eTL by 23:59 November 3; conduct the evaluation in class November 4.
+Post-evaluation fixes  | Address severity 3–4 issues on branches and draft documents.
+Iteration 3 submissions  | Submit the listed documentation by November 6.
+
+#### Actions
+
+TO-DO  | Requirements / expected output  | Due date  | Owner(s)
+--- | --- | --- | ---
+Prepare HE APK backend  | Bring up the Docker backend and support end-to-end AI evaluation in the app.  | Before `main` is frozen on 2026-11-02  | Seoyeon
+Prepare HE APK UI  | Fix UI issues against the 10 heuristics.  | Before `main` is frozen on 2026-11-02  | Jaewon
+Prepare phone-based evaluation  | Set up dummy data and test accounts, make the server reachable from evaluation devices, prepare an evaluator account sheet, build and submit the release APK and zip, and install the app on a team device.  | By 2026-11-03  | Not recorded
+Freeze HE build  | Freeze `main` as the HE build.  | 2026-11-02, end of day  | Not recorded
+Submit testable APK  | Submit the HE APK to eTL.  | 2026-11-03, 23:59  | Not recorded
+Conduct Heuristic Evaluation  | Run the in-class evaluation.  | 2026-11-04  | Not recorded
+Fix issues and draft documents  | Fix severity 3–4 issues on branches and draft documents.  | 2026-11-05  | Not recorded
+Submit Iteration 3 documents  | Submit the six listed documents.  | 2026-11-06  | Not recorded
+
+#### Next check-in
+
+  * Next check-in: Group meeting after the in-class evaluation on November 4.
+  * Source: [Iteration 3 Kickoff Meeting Notes](https://docs.google.com/document/d/1_dNZQzrv1dXr2LSaJnW1V2ihqfksQHPrCfbyzu5zHek/edit?tab=t.0).
+
+
 ### 2026-11-09 — Iteration 4 Kickoff (after class)
 
 #### Participants and objective
 
   * Time: After class.
-  * Location: Not recorded.
-  * Participants: Not recorded.
+  * Location: Classroom
+  * Participants: Injoon, Jaewon, Jooyoung, Seoyeon
   * Objective: Plan Iteration 4 work on user acceptance testing (UAT), AI feedback, UI improvements and documentation.
 
 #### Agenda
