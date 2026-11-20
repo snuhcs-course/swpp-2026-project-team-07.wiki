@@ -316,3 +316,78 @@ Updated October 17 using the user's corrections and repository checks. Individua
 - **Next meeting:** Not recorded.
 - **Presentation due:** Monday, October 19, 2026.
 - **Source:** User-supplied meeting notes and corrections, supplemented by the October 17 PR/source check.
+
+### 2026-11-09 — Iteration 4 Kickoff (after class)
+
+#### Participants and objective
+
+  * Time: After class.
+  * Location: Not recorded.
+  * Participants: Not recorded.
+  * Objective: Plan Iteration 4 work on user acceptance testing (UAT), AI feedback, UI improvements and documentation.
+
+#### Agenda
+
+  * Prepare the UAT sheet and review user stories.
+  * Improve AI feedback consistency and generation time.
+  * Clean up the UI based on heuristic evaluation (HE) feedback.
+  * Update and organize project documentation.
+
+#### Notes
+
+**UAT sheet — Jooyoung (PM)**
+
+  * The team rewrote the user stories together.
+  * The team noted a mismatch between feature impact and risk: high-impact features are currently considered low risk, while low-impact features are considered high risk.
+  * Slide upload, practice, transcription and recording support other features such as AI feedback and Q&A. Although these core features worked when tested alone, the team will test their usability during Cycle 1.
+  * Current concerns include inconsistent AI feedback for the same speech and harsher AI grading of Korean presentations.
+  * The team will independently grade presentations using the same rubric and compare its scores with the app's, aiming for a difference within ±10 points. The goal is for the app to provide feedback consistently with a human third party who can notice issues the presenter may miss.
+  * The team will try this evaluation method in Cycle 1 and improve the methodology for Cycle 2 if needed.
+  * Jooyoung will write the specific UAT steps.
+
+**AI feedback generation — Seoyeon**
+
+  * The team discussed ideas and hypotheses for making feedback generate faster.
+  * These will be tested over the weekend before in-class UAT.
+
+**UI cleanup — Jaewon**
+
+  * HE feedback included:
+    * “Screen felt somewhat cluttered with a lot of text.”
+    * Add an onboarding screen explaining the steps.
+    * Show a spinner or progress indicator while the presentation is analyzed.
+    * Reduce the perceived wait for AI feedback generation.
+  * UI cleanup is planned before in-class UAT.
+  * A frontend guideline will be shared with Seoyeon. The team noted that backend changes had previously affected the frontend and agreed that communication needs to be effective.
+
+**Documentation — Injoon**
+
+  * Rewrite the README to reflect the current app after the UI cleanup.
+  * Finish documentation cleanup and organization by the end of Iteration 4.
+
+#### Decisions
+
+Issue  | Resolution / agreed next step
+--- | ---
+UAT user stories  | Rewrite them together.
+Core feature usability  | Test slide upload, practice, transcription and recording during Cycle 1.
+AI feedback evaluation  | Compare app scores with team members' rubric-based scores, aiming for a difference within ±10 points; try the method in Cycle 1 and revisit it for Cycle 2.
+Faster AI feedback  | Test proposed ideas over the weekend before in-class UAT.
+UI improvements  | Address the HE feedback before in-class UAT.
+Frontend/backend coordination  | Share frontend guidelines and communicate backend changes effectively.
+Documentation  | Update the README after UI cleanup and finish organizing documentation by the end of Iteration 4.
+
+#### Actions
+
+TO-DO  | Requirements / expected output  | Due date  | Owner(s)
+--- | --- | --- | ---
+Prepare UAT sheet  | Rewrite user stories together and write specific UAT steps.  | 2026-11-13  | Jooyoung
+Evaluate UAT method  | Try rubric-based team grading and compare scores with the app; revisit the methodology for Cycle 2.  | Cycle 1; exact date not recorded  | Team
+Test faster AI feedback ideas  | Test proposed ideas before in-class UAT.  | Before in-class UAT; exact date not recorded  | Seoyeon
+Clean up UI  | Address clutter, add onboarding and analysis progress indication, and reduce the perceived wait for feedback. Share frontend guidelines.  | Before in-class UAT  | Jaewon
+Clean up documentation  | Rewrite the README to reflect the current app and organize documentation.  | 2026-11-20  | Injoon
+
+#### Next check-in
+
+  * Next check-in: In-class UAT; date not recorded.
+  * Source: User-supplied notes titled “Iteration 4 kickoff meeting 11/09 (after class).”
