@@ -4,8 +4,6 @@ Team 07 · Rev. 6.0 · Iteration 5 · December 4, 2026
 
 OutLoud is an Android app for rehearsing slide presentations in English or Korean, reviewing feedback linked to saved audio, and practicing audience Q&A. This revision describes Build 99, the ONE Store release with ONE Store-managed signing ([PR #73](https://github.com/snuhcs-course/swpp-2026-project-team-07/pull/73), source `dd20a7e`). Build 88 remains live on the original ONE Store listing.
 
-See [Requirements v6.0](../requirements/requirements-and-specifications.md) for user-facing behavior and [Testing Documentation](../testing/testing.md) for verification and results.
-
 ## 1. Document Revision History
 
 | Version | Date | Change |
