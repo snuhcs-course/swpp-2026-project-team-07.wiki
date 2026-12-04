@@ -16,7 +16,7 @@ Team 07 (치르치르): 박서연 · 최재원 · 현주영 · 전인준
 
 [Daily Standup Meeting Log](Daily-Standup-Meeting-Log)
 
-## AI Collaboration Documents
+### AI Collaboration Documents
 
 [Iteration 1 report](AI-Collaboration-Report-Iteration-1) · [Iteration 1 prompts](AI-Collaboration-Prompt-Log-Iteration-1)
 
