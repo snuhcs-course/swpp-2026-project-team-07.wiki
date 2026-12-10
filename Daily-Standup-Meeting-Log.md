@@ -500,4 +500,4 @@ Clean up documentation  | Rewrite the README to reflect the current app and orga
 #### Next check-in
 
 - **Next meeting:** Not recorded. The team discussed UAT Cycle 2 for Monday, 2026-11-23.
-- **Source:** Team kickoff transcript supplied on 2026-11-19. See the [Daily Standup Meeting Log](https://github.com/snuhcs-course/swpp-2026-project-team-07/wiki/Daily-Standup-Meeting-Log).
+- **Source:** Team kickoff transcript supplied on 2026-11-19. See the [Iteration 5 Kickoff](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/iteration-5-demo/docs/meetings/2026-11-19-iteration-5-kickoff.md).
