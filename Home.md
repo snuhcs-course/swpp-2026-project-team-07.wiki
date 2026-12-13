@@ -31,9 +31,16 @@ Team 07 (치르치르): 박서연 · 최재원 · 현주영 · 전인준
 
 ## Previous versions
 
-- Iteration 5 (Dec 4): [Requirements & Specifications](Requirements-&-Specifications-Iteration-5) · [Design Documentation](Design-Documentation-Iteration-5) · [Testing Documentation](Testing-Documentation-Iteration-5)
-- Iteration 1: [Design Documentation](Design-Documentation-Iteration-1)
-- Every page's full history is available from its **History** link.
+Each iteration's documents as submitted. Testing documentation started in Iteration 2.
+
+| Iteration | Requirements & Specifications | Design Documentation | Testing Documentation |
+| --- | --- | --- | --- |
+| 1 (Oct 9) | [v2.0](Requirements-&-Specifications-Iteration-1) | [Rev 2.0](Design-Documentation-Iteration-1) | — |
+| 2 (Oct 23) | [v3.0](Requirements-&-Specifications-Iteration-2) | [Rev 3.1](Design-Documentation-Iteration-2) | [Iteration 2](Testing-Documentation-Iteration-2) |
+| 3 (Nov 5) | [v4.0](Requirements-&-Specifications-Iteration-3) | [Rev 4.0](Design-Documentation-Iteration-3) | [Iteration 3](Testing-Documentation-Iteration-3) |
+| 4 (Nov 20) | [v5.0](Requirements-&-Specifications-Iteration-4) | [Rev 5.0](Design-Documentation-Iteration-4) | [Iteration 4](Testing-Documentation-Iteration-4) |
+| 5 (Dec 4) | [v5.1](Requirements-&-Specifications-Iteration-5) | [Rev 6.0](Design-Documentation-Iteration-5) | [Iteration 5](Testing-Documentation-Iteration-5) |
+| Final (Dec 13) | [v6.0](Requirements-&-Specifications) | [Rev 7.0](Design-Documentation) | [Final](Testing-Documentation) |
 
 ## Technical reference
 
