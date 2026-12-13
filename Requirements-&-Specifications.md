@@ -1,49 +1,15 @@
 # OutLoud Requirements & Specifications
 
 Team 07 (치르치르), Software Development Principles and Practice, Seoul National University<br>
-Version 4.0, 5 November 2026
+Version 6.0 (final), 13 December 2026
 
-<a id="iteration-2-implementation-status"></a>
-
-## Iteration 3 implementation status
-
-**Published product baseline:** [demo v8](https://github.com/snuhcs-course/swpp-2026-project-team-07/releases/tag/outloud-demo-v8-20261103), source `cdb8055`. **Documentation reviewed:** November 5, 2026. **Evidence dates:** recorded separately below; this update includes no fresh application, provider or device run.
-
-[PR #32](https://github.com/snuhcs-course/swpp-2026-project-team-07/pull/32) merged the Iteration 2 documents on October 23. They describe the PR31 application (`c4a3f48`), and `main` remains at `7b7ef3b`. V8 and its selected PR #34 UI are published release-branch changes, not a merge into `main`. [Design Documentation](Design-Documentation) describes that release architecture.
-
-Scribe v2 transcription, saved audience/time settings, cues, corrections, scoring and durable Q&A already existed in Iteration 2. V8 retains those services with a compact UI and the repairs below. Requirements and acceptance criteria remain distinct from implementation status.
-
-### Changes since Iteration 2
-
-| Area | Current implementation and status | Source and evidence date |
-| --- | --- | --- |
-| Hosted access | Published v8 uses Azure HTTPS and an in-app reviewer code. Code holders share one workspace; separate application accounts and user-level sharing permissions are not implemented. Local recording/playback remain available offline. | `cdb8055`; [hosting source](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/azure-hosting.md), November 2, 2026 |
-| Analysis providers | Published source defaults new analysis to OpenRouter `openai/gpt-6-luna`; provider work remains disabled until configured. Scribe v2 remains the transcription provider. Default settings do not establish the configuration of a running server. | `cdb8055`; [provider configuration](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/ai-feedback.md), November 2, 2026 |
-| New-presentation defaults | Untouched imports initialize General audience and 600 seconds (10 minutes), preserving edits, clears and accepted legacy five-minute settings. The bundled Seoul deck's five-minute offline seed is separate and needs explicitly saved server choices. | `cdb8055`; [defaults follow-up](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/presentation-defaults-verification.md#november-3-2026--issues-36-and-43-follow-up), November 3, 2026 |
-| Retakes and compact review | The first-Redo repair is released. Full feedback details, continuous source-aware seeking, timing-allocation labels and informational filler counts are included. Keep/Overwrite remains partial coverage of full comparison. | `cdb8055`; [Redo evidence](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/apk-redo-feedback-verification-20261102.md), November 2; [combined v7 evidence](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/demo-v7-combined-verification-20261103.md), November 3 |
-| Q&A speech | Main/follow-up text uses Korean speech for Hangul, otherwise English for Latin text, with platform fallback otherwise. Mixed Hangul/Latin selects Korean. This heuristic does not establish natural pronunciation or general multilingual detection. | `cdb8055`; [language follow-up](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/presentation-defaults-verification.md#november-3-2026--issues-36-and-43-follow-up), November 3, 2026 |
-| Grading and feedback recovery | V8 includes inclusive ±1,000 ms audio-duration tolerance, specific safe failure reasons and revision-fenced targeted slide-feedback retry. Original recordings and historical results are retained. | `cdb8055`; [v8 evidence](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/demo-v8-issue49-verification-20261103.md), November 3, 2026 |
-| Later backend repair | The release record reports deployed v2.4: 24,000 output tokens, 128 KiB inner JSON and a grading-only 240-second deadline. The unpushed patch preserves rubric/weights/API shapes and is compatible with v8. Successful ten-slide grading with zero evidence rejections is a bounded operational result. | [V8 release update](https://github.com/snuhcs-course/swpp-2026-project-team-07/releases/tag/outloud-demo-v8-20261103), November 3; reviewed November 5, 2026 |
-| Local candidates | Early advice preview and v2.5 Review-performance/audience-citation repairs remain uncommitted and unreleased. They are not published features; numeric score streaming is not implemented. | [Dated reconciliation evidence](Iteration-3-Evidence), November 3–4, 2026 |
-
-GitHub issue and PR state is administrative evidence. Several issues remain open even where a repair is included in v8; selected PR #34 UI does not imply the whole PR was merged. Other reported defects, including large-text accessibility, navigation responsiveness and Q&A recording timing, need current-build retests. The local performance candidate does not close those acceptance gaps.
-
-### Remaining requirements and acceptance gaps
-
-| Area | Current status and remaining work |
-| --- | --- |
-| PDF import, AC-01a/b | Jooyoung's Iteration 2 report records two upload HTTP 500 responses associated with a surrogate-character encoding error. A controlled error and matching device retest remain missing. [JY01](https://github.com/snuhcs-course/swpp-2026-project-team-07/blob/cdb8055f0fd5022aafccb47625889d3f9a403f5f/docs/testing-evidence/iteration-2-supporting-records.md#jooyoung-pdf-upload-failure). |
-| Repeated slide visits, AC-02a | Forward, backward and repeated visits are supported. Jaewon and Seoyeon's reported association/display concerns still need source-timing and displayed-identity retests. [JJ02 / SY01](Testing-Documentation#supplementary-manual-testing). |
-| Leave while recording, AC-02d | V8 blocks Back. Stop/save/discard confirmation remains unmet. |
-| Spoken key ideas, AC-03b/d/e | Must Cover/Further Insight describe slides. Separate summaries of what the presenter said, with failure/no-speech states, remain unmet. |
-| Retry and comparison, AC-08 | Released Redo and Keep/Overwrite preserve take selection. Complete two-attempt audio/transcript/feedback comparison and the empty-selection checklist remain unmet. |
-| Full deletion, AC-11a–c | Hide/Undo and local PDF removal do not complete server media/result deletion or partial-deletion recovery. |
-| Disclosure before upload, NFR-05 / Section 7.2 | Rehearsal consent still follows audio upload; Q&A checks before a new answer upload. Pre-upload rehearsal disclosure remains required. |
-| Recovery and corrections in compact UI | Supporting services remain, but the selected compact UI does not expose the earlier saved-recording upload/transcription retry, recognition-correction and manual remote-audio download tools. Targeted feedback recovery is present. |
-| Q&A and Korean, US-17 / US-20 | Implemented workflows do not establish complete Q&A recovery, broad Korean accuracy or useful advice. Quality evaluation remains incomplete. |
-| Numerical targets and human acceptance | Performance, recognition, feedback-quality and cost targets, owners and exact dates remain unset. Existing automated and bounded device/provider checks do not establish full acceptance or calibrated scoring. |
-
-The October 22 full-suite run passed 548 mobile and 554 PostgreSQL backend tests with zero failures/skips. Backend coverage met both groups' targets; both mobile groups missed their line targets. These are historical Iteration 2 results, not reruns against v8. Later release evidence and limitations are recorded in [Testing Documentation](Testing-Documentation) and the [Story-to-Test Matrix](Story-Test-Matrix). Backward-navigation restrictions, onboarding and model/routing experiments remain proposals.
+> **In short.** OutLoud is an Android app for rehearsing slide presentations alone. Each recorded slide gets scored feedback showing what went well, what needs work and why. Weak slides can be redone on their own, the better version kept, and likely audience questions practiced out loud.
+>
+> **Final build:** Build 155 (commit `fbca099`).
+>
+> **Status:** 13 user stories. 12 are met, and US-05 is met with one feature deferred: pauses are not shown as their own result. Of the six frozen UAT stories, AI grading, AI feedback consistency and Q&A for the target audience are partly met (§5.11). Details in §5.
+>
+> **Main gaps:** scores still need calibration against human judgment, and progress across rehearsals is not shown yet. Details in §6.1.
 
 ## Table of Contents
 
@@ -52,98 +18,113 @@ The October 22 full-suite run passed 548 mobile and 554 PostgreSQL backend tests
 3. [Customer](#3-customer)
 4. [Competitive Landscape](#4-competitive-landscape)
 5. [Functional Requirements](#5-functional-requirements)
-   - [5.1 Presentation management](#51-presentation-management)
-   - [5.2 Recording and slide synchronization](#52-recording-and-slide-synchronization)
-   - [5.3 Transcription and rehearsal playback](#53-transcription-and-rehearsal-playback)
-   - [5.4 Slide-specific and audience feedback](#54-slide-specific-and-audience-feedback)
-   - [5.5 Speaking delivery feedback](#55-speaking-delivery-feedback)
-   - [5.6 Retry and comparison](#56-retry-and-comparison)
-   - [5.7 History, data management and recovery](#57-history-data-management-and-recovery)
-   - [5.8 Original team stories](#58-original-team-stories)
+   - [5.1 Presentation setup](#51-presentation-setup)
+   - [5.2 Recording](#52-recording)
+   - [5.3 Playback and transcripts](#53-playback-and-transcripts)
+   - [5.4 Feedback on content and delivery](#54-feedback-on-content-and-delivery)
+   - [5.5 Retakes and comparison](#55-retakes-and-comparison)
+   - [5.6 History, data and recovery](#56-history-data-and-recovery)
+   - [5.7 Language](#57-language)
+   - [5.8 Audience Q&A](#58-audience-qa)
+   - [5.9 Scores](#59-scores)
+   - [5.10 Key points to cover](#510-key-points-to-cover)
+   - [5.11 Stories used in user testing](#511-stories-used-in-user-testing)
 6. [Non-functional Requirements](#6-non-functional-requirements)
+   - [6.1 Known gaps](#61-known-gaps)
+   - [6.2 Release targets](#62-release-targets)
+   - [6.3 Operating limits](#63-operating-limits)
 7. [User Interface Requirements](#7-user-interface-requirements)
-   - [7.1 Navigation flow](#71-navigation-flow)
-   - [7.2 Screen descriptions](#72-screen-descriptions)
-8. [Additional Features](#8-additional-features)
+   - [7.1 App flow](#71-app-flow)
+   - [7.2 App screens](#72-app-screens)
+8. [Future Work and Removed Criteria](#8-future-work-and-removed-criteria)
+   - [8.1 Future work](#81-future-work)
+   - [8.2 Removed acceptance criteria](#82-removed-acceptance-criteria)
 
 ## 1. Document Revision History
 
-| Version | Date | Key changes |
+| Version | Date | Change |
 | --- | --- | --- |
-| 1.0 | 2026-09-28 | Initial specification: scope, eleven user stories with acceptance criteria, quality requirements and low-fidelity UI flows. |
-| 2.0 | 2026-10-09 | Merged closely related stories into nine mandatory stories in seven functional groups, and added the team's stories on filler words, pauses and student knowledge levels. Added failure and recovery scenarios. Separated automatic transcription from requested AI feedback. Added a competitor comparison table. Replaced text wireframes with Figma screens and navigation flow diagrams. |
-| 3.0 | 2026-10-23 | Added Iteration 2 status and device findings. Updated recording limits and initial-feedback behavior to PR31. Scheduled feature gaps, pre-upload disclosure, bug follow-up and pilot-based target setting for Iteration 3. Clarified Q&A/Korean scope. Acceptance criteria unchanged. |
-| 4.0 | 2026-11-05 | Reconciled published v8, release-reported backend repair and unreleased work. Updated defaults, access, provider and UI specifications; retained requirement IDs, acceptance criteria and unmet requirements. |
+| 1.0 | 2026-09-28 | First requirements: scope, eleven user stories with acceptance criteria, quality requirements and rough screen flows. |
+| 2.0 | 2026-10-09 | Iteration 1 requirements: nine required stories, including filler words, pauses and audience knowledge level, with failure cases, a competitor table and Figma screens. |
+| 3.0 | 2026-10-23 | Iteration 2 requirements: findings from phone testing, recording limits and the notice before upload. |
+| 4.0 | 2026-11-05 | Iteration 3 requirements: defaults, access and screens updated to the released app. |
+| 5.0 | 2026-11-19 | Iteration 4 requirements: per-slide analysis while recording, upload recovery and retakes of selected slides. |
+| 5.1 | 2026-12-04 | Iteration 5 requirements: user stories used in UAT Cycle 2 and Alpha testing. |
+| 6.0 | 2026-12-13 | Final build: stories for app language, audience questions, scores and key points to cover; transcript corrections, scoring the kept version of each slide, presentation deletion, upload consent and optional diagnostics; stories renumbered US-01 to US-13. |
 
 ## 2. Project Abstract
 
-The target OutLoud product is an Android application that helps students, professionals, founders and educators rehearse presentations with their PDF slides. A presenter imports a deck, optionally describes the intended audience, and records a rehearsal while moving through the slides. OutLoud connects the recording to the visited slides, so the presenter can revisit each slide with its audio and transcript. After the presenter accepts a data disclosure, the recording is transcribed automatically. A separate summary of key ideas helps users review what they said without replacing their original words. Initial AI feedback starts after usable transcription and saved settings are ready. It points out possible inconsistencies between slides and speech, unclear explanations, and language that may be difficult for the stated audience. Each suggestion links to the relevant slide and recording interval, so users can judge the advice themselves. Delivery feedback covers speaking pace, time spent on each slide, filler words and pauses. Users can practice the full presentation or selected slides again, keep attempts, and compare the same slide across attempts. Saved recordings stay available when analysis fails, so users can retry processing without recording again. OutLoud is for practice, not live presentations, and it does not fact-check claims against external sources.
+Rehearsing a presentation alone gives no feedback. Users cannot tell which slides are weak or why, and fixing one slide usually means recording the whole talk again. OutLoud is an Android app that gives that feedback slide by slide and lets users redo only what needs work. It works in English and Korean, and no account is needed.
+
+1. **Upload.** Upload the slides as a PDF and set a target time and audience. OutLoud reads each slide and lists the key points to cover.
+2. **Rehearse.** Record the talk while moving through the slides. Each slide is analyzed as soon as the next one starts, so its feedback is ready soon after.
+3. **Review.** Each slide gets a score out of 100 for whether its key points were covered, how well they were explained and how clearly. Its feedback quotes what was said, plays that moment back, and suggests a sentence to say instead. The overall feedback scores the whole talk and lists the top changes for next time.
+4. **Improve.** Redo one slide or the whole talk, compare the new recording of a slide with the old one, and keep the better one. The scores are recalculated from the kept versions.
+5. **Prepare for questions.** Answer questions from a virtual audience panel, including follow-ups, and see whether each answer addressed the question.
 
 ## 3. Customer
 
-**General audience:** people who prepare spoken presentations with a slide deck and rehearse alone on an Android phone before presenting to others. They want specific, slide-level advice and a quick way to practice weak parts again. The first release is English-first. Audience members do not use the app; the presenter describes them as context for feedback.
+OutLoud is for people who rehearse slide presentations alone and want to know what to fix before presenting.
 
-**Specific customer types:**
+| Target users | Situation | What OutLoud gives |
+| --- | --- | --- |
+| **University students** | Rehearse a class presentation alone, often on newly learned material. | A score for each slide shows which ones are weak and why; redo just those slides and practice the questions classmates and professors may ask. |
+| **Business and technical professionals** | Explain a proposal or a technical concept to clients new to the subject. | Feedback judged against the chosen audience, which points out explanations that assume too much background. |
+| **Startup founders** | Rehearse a timed pitch with charts and metrics. | Time spent on each slide compared with the target time, and investor questions with follow-ups. |
+| **Professors and instructors** | Rehearse a lesson for students with less background. | Feedback on whether each explanation fits the students' level, plus pace and filler words. |
 
-- **University students** preparing class presentations. They record a full practice run, find the slide where their explanation is weak, rehearse only that slide again, and compare the two attempts.
-- **Business and technical presenters** explaining technical proposals to nontechnical clients. They describe the audience before rehearsing and review terms such as "p95 latency" that need a plain-language explanation.
-- **Startup founders** rehearsing pitches with charts and a time limit. They check that spoken claims match the numbers on their slides and review how long they spend on each slide.
-- **Professors and instructors** preparing lessons for students with limited background knowledge. They state the students' level and review explanations that assume too much prior knowledge.
-
-**Example.** A student imports a three-slide deck and records a full rehearsal. During review, feedback on slide 2 notes that the spoken explanation does not make the chart's meaning clear and plays the related part of the recording. The student rehearses slide 2 again and compares the two attempts. If analysis fails, the saved recording stays available for playback and later processing.
-
-**Core constraints:** Android phone, PDF input and English-first rehearsal. Transcription starts after the presenter accepts the data disclosure. Initial selected-slide feedback starts when its prerequisites are ready; users request updates or retries. No feedback is given in real time during a presentation.
-
-**Outside the core product:** real-time coaching during a live presentation, fact-checking against external sources, any requirement to read every slide element aloud, PPTX input and export. Section 8 lists [additional semester features and optional extensions](#8-additional-features).
+OutLoud listens to what users say. It does not judge slide design, gestures or eye contact.
 
 ## 4. Competitive Landscape
 
-The table compares OutLoud with a general AI assistant and two presentation-practice tools. Competitor entries come only from each provider's public help pages, checked on 2026-10-09.
+Checked against each product's own documentation in December 2026. **Yes** means the documentation shows support for the capability; **—** means it does not.
 
-**Legend.** O = documented by the provider. X = the provider's documentation states that it is not available. – = not found in the documentation we checked; the feature may exist. For OutLoud, O = required by this specification, Planned = semester scope with proposed criteria in Section 8, Opt. = optional future feature, X = not planned.
+| Capability | ChatGPT | PowerPoint Speaker Coach | Yoodli | OutLoud |
+| --- | --- | --- | --- | --- |
+| Rehearse while presenting your own slides | — | Yes | Via screen sharing | Yes |
+| Speaking pace and filler-word feedback | — | Yes | Yes | Yes |
+| Flags reading slide text aloud | — | Yes | — | — |
+| Feedback on presentation content | On request | — | With custom screen-sharing goals | Yes |
+| Review saved rehearsal results | — | — | Yes | Yes |
+| Feedback linked to a slide and a moment in the recording | — | — | — | Yes |
+| Redo one slide and keep the better recording | — | — | — | Yes |
+| Audience Q&A practice | On request | — | Yes | Yes |
 
-| Capability | ChatGPT | Microsoft Speaker Coach | Yoodli | OutLoud |
-| --- | :---: | :---: | :---: | :---: |
-| Rehearse while presenting your own slides | – | O | O ¹ | O |
-| Speaking pace feedback | – | O | – | O |
-| Filler-word feedback | – | O | – | O |
-| Detects when the speaker reads slide text aloud | – | O | – | X |
-| Feedback on presentation content, not only delivery | O ² | O | O ³ | O |
-| Rehearsal results saved for later review | – | X ⁴ | O | O |
-| Feedback linked to a specific slide and moment in the recording | – | – | – | O |
-| Feedback adapted to a described audience | – | – | – | O |
-| Re-record only selected slides as a new attempt | – | – | – | O |
-| Compare the same slide across attempts | – | – | – | O |
-| Practice answering audience questions | – | – | O | Planned |
+**How OutLoud differs.**
 
-¹ Learners can share their screen, such as presentation materials, while practicing.<br>
-² Users can upload PDF or PPTX slides and audio files and ask for feedback in a conversation.<br>
-³ Screensharing Goals score a shared screen against a rubric; Enterprise plan only.<br>
-⁴ The rehearsal report disappears when it is closed unless the user takes a screenshot.
+- Feedback is tied to a slide and to the moment in the recording it refers to.
+- One slide can be redone without recording the whole talk again, keeping the better version.
+- Scores are recalculated from the kept versions.
 
-**How OutLoud differs.** Pace and filler-word feedback alone do not differentiate OutLoud; Speaker Coach already provides them. OutLoud's intended difference is the connected workflow: feedback tied to a specific slide and moment of the recording, focused practice of selected slides, and comparison of the same slide across attempts.
-
-Sources: [Microsoft Speaker Coach](https://support.microsoft.com/en-us/powerpoint/rehearse-your-slide-show-with-speaker-coach), [Practice with Yoodli](https://support.yoodli.ai/en/articles/9550465-practice-with-yoodli), [Yoodli Screensharing Goals](https://support.yoodli.ai/en/articles/11591789-screensharing-goals), [Uploading files and audio to ChatGPT](https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt).
+[ChatGPT file and audio uploads](https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt) · [PowerPoint Speaker Coach](https://support.microsoft.com/en-us/powerpoint/rehearse-your-slide-show-with-speaker-coach) · [Yoodli practice](https://support.yoodli.ai/en/articles/9550465-practice-with-yoodli) · [Yoodli delivery feedback](https://yoodli.ai/blog/how-to-stop-using-filler-words) · [Yoodli screen-sharing goals](https://support.yoodli.ai/en/articles/11591789-screensharing-goals) · [OutLoud on ONE Store](https://m.onestore.co.kr/v2/ko-kr/app/0001013865)
 
 ## 5. Functional Requirements
 
-The nine stories in this section describe the mandatory functionality of the final product. Each story uses the Connextra format. Each acceptance criterion uses Given–When–Then and is labeled **Positive** (expected success) or **Negative** (failure or input that is not allowed). Story IDs follow Version 1.0. The team will select and freeze the user acceptance test (UAT) stories by the end of Iteration 3.
+OutLoud has 13 user stories, each with Given–When–Then acceptance criteria (Positive for expected behavior, Negative for failures and edge cases). The table below gives the status of every story in the final release.
 
-| Functional group | Stories |
-| --- | --- |
-| 5.1 Presentation management | US-01 |
-| 5.2 Recording and slide synchronization | US-02 |
-| 5.3 Transcription and rehearsal playback | US-03 |
-| 5.4 Slide-specific and audience feedback | US-05, US-07 |
-| 5.5 Speaking delivery feedback | US-06 |
-| 5.6 Retry and comparison | US-08 |
-| 5.7 History, data management and recovery | US-10, US-11 |
+**Changes in 6.0.** Stories are renumbered in reading order: US-05 → US-04, US-06 → US-05, US-07 → US-06, US-08 → US-07, US-10 → US-08, US-11 → US-09, and the app-language story proposed as US-20 → US-10. New and changed items are labeled *Added* or *Modified*, and the one feature not built in the final release is labeled *Deferred*. Removed acceptance criteria are listed in §8.2.
 
-### 5.1 Presentation management
+| Story | Status | What the final app delivers |
+| --- | --- | --- |
+| US-01 Import and inspect slides | Met | Upload a PDF, see its slides in order and move between them; unusable files are rejected with a reason. |
+| US-02 Record a slide-based rehearsal | Met | Record a talk slide by slide, with each slide's audio kept in place and recovery after an interruption. |
+| US-03 Review recordings and transcripts | Met | Replay each slide with its transcript, including repeated visits, and correct misheard words. |
+| US-04 Review evidence-linked content feedback | Met | Per-slide feedback quotes what was said and plays that moment of the recording. |
+| US-05 Review pace, slide timing, filler words and pauses | Met; pause count deferred | Pace, time per slide and filler words for each slide and the whole talk. **Deferred:** pauses as their own result (part of AC-05b and AC-05e); long pauses are measured and feed the AI's delivery advice instead of a separate count. |
+| US-06 Adapt feedback to the audience | Met | Feedback and audience questions follow the audience chosen during setup. |
+| US-07 Redo slides and keep the better take | Met | Redo one slide or the whole talk, compare the old and new take of a slide and keep the better one; the overall score uses the kept takes. |
+| US-08 Reopen saved rehearsals and recover analysis | Met | Saved rehearsals reopen with their results, and failed analysis can be retried without recording again. |
+| US-09 Delete rehearsal data | Met | Deleting a presentation removes it and all its rehearsals from the phone and the server. |
+| US-10 App and feedback language | Met | Use the app and read AI feedback in English or Korean, whatever language is spoken. |
+| US-11 Practice answering audience questions | Met | A virtual panel matched to the audience asks questions with follow-ups; spoken answers are reviewed. |
+| US-12 Scores for each slide and the whole talk | Met | Each slide is scored out of 100 on three criteria; the overall score combines the slide scores with a whole-talk grade. |
+| US-13 Key points to cover | Met | The AI lists up to three key points for each slide, shown during rehearsal and checked in the feedback. |
+
+### 5.1 Presentation setup
 
 #### US-01. Import and inspect slides
 
-**As a** presenter, **I want** to import and navigate a PDF presentation, **so that** I can rehearse using my own slides.
+**As a** user, **I want** to import and navigate a PDF presentation, **so that** I can rehearse using my own slides.
 
 - **AC-01a. Import a valid PDF (Positive)**
   - **Given** a valid three-page PDF
@@ -152,366 +133,387 @@ The nine stories in this section describe the mandatory functionality of the fin
 - **AC-01b. Reject an unusable file (Negative)**
   - **Given** a corrupt, encrypted or otherwise unsupported PDF, or a file that is not a PDF
   - **When** I import it
-  - **Then** the app explains the failure and lets me choose another file, without creating a deck that is ready to practice.
+  - **Then** the app explains the failure and lets me choose another file, without creating a presentation that is ready to practice.
 - **AC-01c. Cancel file selection (Negative)**
   - **Given** my presentation library is open
   - **When** I cancel the file picker
   - **Then** the library is unchanged.
 
-### 5.2 Recording and slide synchronization
+### 5.2 Recording
 
 #### US-02. Record a slide-based rehearsal
 
-**As a** presenter, **I want** to record my speech while changing slides, **so that** I can later review what I said on each slide.
+**As a** user, **I want** to record my speech while changing slides, **so that** I can later review what I said on each slide.
 
 - **AC-02a. Record repeated slide visits (Positive)**
-  - **Given** a loaded deck and microphone permission
+  - **Given** a loaded presentation and microphone permission
   - **When** I record while visiting slides 1, 2 and then 1 again, and press Stop
-  - **Then** one saved attempt contains the audio and all three slide visits in order, each at its position in the recording.
+  - **Then** one saved rehearsal contains the audio and all three slide visits in order, each at its position in the recording.
 - **AC-02b. Microphone permission denied (Negative)**
   - **Given** microphone permission is denied
   - **When** I select Start recording
-  - **Then** recording does not start, and the app explains how to allow access or return to the deck.
+  - **Then** recording does not start, and the app explains how to allow access or return to the presentation.
 - **AC-02c. Recording interrupted (Negative)**
   - **Given** a recording is interrupted, for example by a phone call or by the app closing
   - **When** I return to the app
-  - **Then** the app identifies the interrupted attempt, keeps any recoverable audio, and does not show the attempt as a completed rehearsal.
-- **AC-02d. Leave while recording (Negative)**
+  - **Then** the app identifies the interrupted rehearsal, keeps the audio recorded before the interruption, and does not show the rehearsal as a completed rehearsal.
+- **AC-02d. Leave while recording (Negative)** <span style="color:#888;font-weight:normal">*(Modified)*</span>
   - **Given** a recording is in progress
   - **When** I press Back
-  - **Then** the app asks whether to stop and save the attempt or discard it, and does not discard audio without my confirmation.
+  - **Then** the app asks whether to stop and save, keep recording or discard the rehearsal, and discarding needs a second confirmation.
 
-### 5.3 Transcription and rehearsal playback
+### 5.3 Playback and transcripts
 
-#### US-03. Review recordings, transcripts and key ideas
+#### US-03. Review recordings and transcripts <span style="color:#888;font-weight:normal">*(Modified)*</span>
 
-**As a** presenter, **I want** to replay each slide's recording with its transcript and a separate summary of key ideas, **so that** I can find the parts that need improvement without losing my original wording.
+**As a** user, **I want** to replay each slide's recording with its transcript, **so that** I can find the parts that need improvement without losing my original wording.
 
 - **AC-03a. Play a transcript segment (Positive)**
-  - **Given** a processed attempt with speech on slide 2
+  - **Given** a processed rehearsal with speech on slide 2
   - **When** I open slide 2 and select a transcript segment
-  - **Then** the app displays that segment and plays its linked audio interval from that attempt.
-- **AC-03b. Slide without recognized speech (Negative)**
+  - **Then** the app displays that segment and plays its linked audio interval from that rehearsal.
+- **AC-03b. Slide without recognized speech (Negative)** <span style="color:#888;font-weight:normal">*(Modified)*</span>
   - **Given** a visited slide with no recognized speech
-  - **When** I open its Transcript and Key ideas views
-  - **Then** both views state that no speech was recognized, which the app distinguishes from a transcript that is unavailable; no summary or slide description is shown in its place, and any available audio still plays.
+  - **When** I open its playback
+  - **Then** the app says no speech was detected, which it distinguishes from a transcript that is unavailable; nothing else is shown in place of the transcript, and any available audio still plays.
 - **AC-03c. Repeated visits to one slide (Positive)**
-  - **Given** an attempt in which I visited the same slide twice
+  - **Given** a rehearsal in which I visited the same slide twice
   - **When** I select one of those visits during playback
   - **Then** the displayed slide and transcript follow that visit's position in the recording, not the other visit.
-- **AC-03d. Separate key ideas (Positive)**
-  - **Given** an analyzed slide
-  - **When** I switch between Transcript and Key ideas
-  - **Then** the recognized words remain unchanged, and the summary of what I said appears as a separately labeled AI-generated view.
-- **AC-03e. Summary could not be generated (Negative)**
-  - **Given** a slide with recognized speech whose summary could not be generated
-  - **When** I open Key ideas
-  - **Then** the app states that the summary is unavailable and keeps the transcript and audio available.
+- **AC-03d. Correct a misheard word (Positive)** <span style="color:#888;font-weight:normal">*(Added)*</span>
+  - **Given** a transcript in which a word was misheard
+  - **When** I accept a suggested correction
+  - **Then** the transcript shows the corrected word, the original audio is unchanged, the original sentence can be restored, and later feedback and audience questions use the corrected text.
 
-### 5.4 Slide-specific and audience feedback
+### 5.4 Feedback on content and delivery
 
-#### US-05. Review evidence-linked content feedback
+#### US-04. Review evidence-linked content feedback
 
-**As a** presenter, **I want** suggestions grounded in my slides and speech, **so that** I can review possible inconsistencies and improve unclear explanations.
+**As a** user, **I want** suggestions grounded in my slides and speech, **so that** I can review possible inconsistencies and improve unclear explanations.
 
-- **AC-05a. Feedback for a selected slide, with evidence (Positive)**
+- **AC-04a. Feedback for a selected slide, with evidence (Positive)** <span style="color:#888;font-weight:normal">*(Modified)*</span>
   - **Given** a rehearsal with feedback available, in which slide 2 states "Revenue increased by 20%" and the recording says "Revenue decreased by 20%" about the same period
   - **When** I select slide 2 to review
-  - **Then** the app displays slide 2's feedback: it identifies the possible mismatch, shows the slide text and the speech interval as evidence, explains the issue and suggests checking or correcting the explanation. Human review confirms whether the interpretation is correct.
-- **AC-05b. Reject invalid evidence (Negative)**
-  - **Given** a generated suggestion that refers to a slide that does not exist or to an audio interval outside the recording
-  - **When** results are prepared for display
-  - **Then** that suggestion is not shown as a valid evidence-linked suggestion.
-- **AC-05c. Respect the practiced slides (Negative)**
+  - **Then** the app displays slide 2's feedback: it identifies the possible mismatch, shows the slide text and the speech interval as evidence, explains the issue and suggests checking or correcting the explanation.
+- **AC-04b. Reject invalid evidence (Negative)** <span style="color:#888;font-weight:normal">*(Modified)*</span>
+  - **Given** feedback for a recorded slide
+  - **When** I review it
+  - **Then** every quote matches words in that slide's transcript and every slide it refers to exists; a suggestion that fails this check is not shown.
+- **AC-04c. Respect the practiced slides (Negative)**
   - **Given** a rehearsal of slides 2 and 3 only
   - **When** content feedback is generated
-  - **Then** slides outside that selection are not flagged as missing explanations, and decorative or irrelevant slide elements need not be spoken aloud.
+  - **Then** slides outside that selection are not flagged as missing explanations, and only each slide's key points are expected to be covered, not every element on it.
 
-#### US-07. Adapt feedback to the audience's knowledge level
+#### US-05. Review pace, slide timing, filler words and pauses
 
-**As a** presenter, **I want** feedback on wording and explanations that may be hard for the audience I describe, such as nontechnical clients or students with limited background, **so that** I can explain my ideas at the right level.
+**As a** user, **I want** to review my speaking pace, time per slide, filler words and pauses, **so that** I can identify sections to shorten and improve my delivery habits.
 
-- **AC-07a. Plain wording for nontechnical clients (Positive)**
-  - **Given** the presenter selected the audience "nontechnical clients" and recorded a pitch that uses "p95 latency" without explaining it
-  - **When** the presenter requests feedback
-  - **Then** the app highlights the term, links to where it was said in the recording, and suggests clearer, plain-language wording. Human review assesses usefulness and correctness.
-- **AC-07b. No audience described (Negative)**
-  - **Given** no audience description or knowledge level was supplied
-  - **When** I request feedback
-  - **Then** regular feedback remains available, and the app neither invents an audience profile nor assumes a particular course prerequisite or student background.
-- **AC-07c. Simpler explanation for students (Positive)**
-  - **Given** the professor has specified the students' knowledge level and recorded a presentation containing an explanation that assumes more advanced knowledge
-  - **When** the professor requests feedback
-  - **Then** the app highlights that explanation and suggests a simpler explanation.
-
-### 5.5 Speaking delivery feedback
-
-#### US-06. Review pace, slide timing, filler words and pauses
-
-**As a** presenter, **I want** to review my speaking pace, time per slide, filler words and pauses, **so that** I can identify sections to shorten and improve my delivery habits.
-
-- **AC-06a. Pace and duration for one slide (Positive)**
+- **AC-05a. Pace and duration for one slide (Positive)**
   - **Given** a slide interval with 60 recognized words over 30 seconds
   - **When** I review its pace
-  - **Then** the app shows an elapsed-time rate of 120 words per minute and a slide duration of 30 seconds.
-- **AC-06b. Pace or pauses unavailable (Negative)**
+  - **Then** the app shows a pace of 120 words per minute and a slide time of 30 seconds.
+- **AC-05b. Pace or pauses unavailable (Negative)** <span style="color:#888;font-weight:normal">*(Modified)*</span> <span style="color:#888;font-weight:normal">*(Pause part deferred)*</span>
   - **Given** no valid speech or an interval of zero duration
   - **When** I review statistics
-  - **Then** pace is labeled unavailable instead of being shown as a normal score. Pause results state the detection rule used, and pauses that could not be measured are labeled unavailable.
-- **AC-06c. Filler results unavailable (Negative)**
+  - **Then** pace is labeled unavailable instead of being shown as a normal result, and so are pauses that could not be measured.
+- **AC-05c. Filler results unavailable (Negative)**
   - **Given** filler-word results are unavailable for a rehearsal, for example because detection failed
   - **When** I review delivery feedback
   - **Then** the filler category is labeled unavailable instead of reporting that no fillers occurred.
-- **AC-06d. Total time for a revisited slide (Positive)**
+- **AC-05d. Total time for a revisited slide (Positive)**
   - **Given** slide 1 was visited for 10 seconds and later for 20 seconds
   - **When** I review time per slide
   - **Then** slide 1 shows a total of 30 seconds, and both visits remain available for review.
-- **AC-06e. Flag filler words and pauses (Positive)**
-  - **Given** the presenter has recorded a rehearsal containing filler words and pauses
-  - **When** the presenter requests feedback
+- **AC-05e. Flag filler words and pauses (Positive)** <span style="color:#888;font-weight:normal">*(Pause part deferred)*</span>
+  - **Given** I recorded a rehearsal containing filler words and pauses
+  - **When** I request feedback
   - **Then** the app flags the sections containing filler words and pauses for review.
 
-An unavailable label is an error state; it does not satisfy AC-06e. Repetition and false-start detection are optional and appear only after the detector passes the team's pilot check.
+#### US-06. Adapt feedback to the audience's knowledge level
 
-### 5.6 Retry and comparison
+**As a** user, **I want** feedback on wording and explanations that may be hard for the audience I describe, such as nontechnical clients or students with limited background, **so that** I can explain my ideas at the right level.
 
-#### US-08. Practice selected slides again and compare attempts
+- **AC-06a. Plain wording for nontechnical clients (Positive)** <span style="color:#888;font-weight:normal">*(Modified)*</span>
+  - **Given** I selected the audience "nontechnical clients" and recorded a pitch that uses "p95 latency" without explaining it
+  - **When** I request feedback
+  - **Then** the app highlights the term, links to where it was said in the recording, and suggests clearer, plain-language wording.
+- **AC-06b. No audience described (Negative)**
+  - **Given** no audience description or knowledge level was supplied
+  - **When** I request feedback
+  - **Then** regular feedback remains available, and the app neither invents an audience profile nor assumes a particular course prerequisite or student background.
+- **AC-06c. Simpler explanation for students (Positive)**
+  - **Given** I am a professor, set the audience to my students' knowledge level and recorded a lesson with an explanation that assumes more advanced knowledge
+  - **When** I request feedback
+  - **Then** the app highlights that explanation and suggests a simpler explanation.
 
-**As a** presenter, **I want** to rehearse the whole deck or selected slides again as a new attempt and compare the same slide across attempts, **so that** I can improve weak sections and judge whether my revision helped.
+### 5.5 Retakes and comparison
 
-- **AC-08a. Retry one slide (Positive)**
-  - **Given** attempt A covers slides 1 to 3
-  - **When** I select only slide 2 and complete another rehearsal
-  - **Then** a separate attempt B contains slide 2 with new audio and results, and attempt A's audio, transcript and feedback remain unchanged.
-- **AC-08b. No slide selected (Negative)**
-  - **Given** no slides are selected
-  - **When** I open retry setup
-  - **Then** Start remains unavailable until I select at least one slide or the whole deck.
-- **AC-08c. Compare slide 2 in two attempts (Positive)**
-  - **Given** full attempt A and selected-slide attempt B both include slide 2 of the same deck
-  - **When** I compare that slide
-  - **Then** both attempts' audio, transcripts and feedback are available with clear attempt labels.
-- **AC-08d. No shared slide (Negative)**
-  - **Given** two attempts that do not share a slide from the same uploaded deck
-  - **When** I select comparison
-  - **Then** the app explains that no comparable slide is available and does not pair unrelated slide numbers.
-- **AC-08e. Feedback missing for one attempt (Negative)**
-  - **Given** one of two compatible attempts has no completed feedback
-  - **When** I compare them
-  - **Then** the available audio and text remain reviewable, and the missing feedback is labeled.
+#### US-07. Redo slides and keep the better take <span style="color:#888;font-weight:normal">*(Modified)*</span>
 
-### 5.7 History, data management and recovery
+**As a** user, **I want** to record selected slides or the whole talk again and compare each new take with the old one, **so that** I can improve weak sections and keep the better version.
 
-#### US-10. Reopen saved attempts and recover analysis
+- **AC-07a. Redo one slide (Positive)** <span style="color:#888;font-weight:normal">*(Modified)*</span>
+  - **Given** a rehearsal with a take of slides 1 to 3
+  - **When** I redo slide 2
+  - **Then** a new take of slide 2 is recorded, and the earlier take's audio, transcript and feedback remain unchanged.
+- **AC-07b. Compare and keep a take (Positive)** <span style="color:#888;font-weight:normal">*(Added)*</span>
+  - **Given** an old and a new take of slide 2
+  - **When** Compare takes opens
+  - **Then** I can play both takes, see each one's time, filler count, key points covered and pace, and keep either one.
+- **AC-07c. Leave before choosing (Negative)** <span style="color:#888;font-weight:normal">*(Added)*</span>
+  - **Given** Compare takes is open and I have not chosen a take
+  - **When** I press Back
+  - **Then** the app asks whether to discard the new take, and if I confirm, the old take stays selected.
+- **AC-07d. Score the kept takes (Positive)** <span style="color:#888;font-weight:normal">*(Added)*</span>
+  - **Given** I kept the new take for one slide and the older takes for the others
+  - **When** I review the presentation
+  - **Then** the overall score is recalculated from the takes I kept.
 
-**As a** presenter, **I want** saved rehearsals to reopen and failed analysis to be retryable, **so that** a network or model failure does not require another recording.
+### 5.6 History, data and recovery
 
-- **AC-10a. Reopen a saved attempt (Positive)**
-  - **Given** a saved attempt
+#### US-08. Reopen saved rehearsals and recover analysis
+
+**As a** user, **I want** saved rehearsals to reopen and failed analysis to be retryable, **so that** a network or model failure does not require another recording.
+
+- **AC-08a. Reopen a saved rehearsal (Positive)**
+  - **Given** a saved rehearsal
   - **When** I close and reopen the app and select it
   - **Then** its available audio, transcript and results reopen with the correct processing status.
-- **AC-10b. Retry failed analysis (Positive)**
+- **AC-08b. Retry failed analysis (Positive)**
   - **Given** saved audio and a failed analysis
-  - **When** I select Retry analysis after the service recovers
-  - **Then** analysis uses the same recording and preserves earlier attempts, and repeating the request does not create duplicate rehearsal attempts.
-- **AC-10c. Later stage fails (Negative)**
+  - **When** I retry the analysis after the service recovers
+  - **Then** the analysis uses the same recording, earlier rehearsals are kept, and retrying more than once does not create duplicate rehearsals.
+- **AC-08c. Later stage fails (Negative)**
   - **Given** a history refresh or a later analysis stage fails
   - **When** I return to review
-  - **Then** previously saved material remains available, the failure is explained, and an eligible recovery action is offered.
+  - **Then** previously saved material remains available, the failure is explained, and **Try again** or **Retry feedback** is offered.
 
-#### US-11. Delete rehearsal data
+#### US-09. Delete rehearsal data <span style="color:#888;font-weight:normal">*(Modified)*</span>
 
-**As a** presenter, **I want** to delete an attempt or deck I no longer need, **so that** I can control the rehearsal data retained by the app.
+**As a** user, **I want** to delete a presentation and its rehearsals when I no longer need them, **so that** I can control the rehearsal data retained by the app.
 
-- **AC-11a. Cancel or confirm deletion (Positive)**
-  - **Given** a deletion confirmation that names the selected attempt
-  - **When** I cancel, **Then** nothing is deleted.
-  - **When** I confirm, **Then** its app-owned audio and derived data are removed, and the attempt can no longer be reopened.
-- **AC-11b. Delete a deck with several attempts (Positive)**
-  - **Given** a deck with several attempts
-  - **When** I request deck deletion
-  - **Then** the confirmation lists the attempts that will be deleted, and other decks and their attempts remain intact.
-- **AC-11c. Deletion cannot finish (Negative)**
+- **AC-09a. Cancel deletion (Positive)** <span style="color:#888;font-weight:normal">*(Modified)*</span>
+  - **Given** a deletion confirmation that names the selected presentation and the rehearsals it will remove
+  - **When** I cancel
+  - **Then** nothing is deleted.
+- **AC-09b. Confirm deletion (Positive)** <span style="color:#888;font-weight:normal">*(Modified)*</span>
+  - **Given** a deletion confirmation that names the selected presentation and the rehearsals it will remove
+  - **When** I confirm
+  - **Then** its audio, transcripts and feedback are removed from the phone and the server, and neither the presentation nor its rehearsals can be reopened.
+- **AC-09c. Delete a presentation with several rehearsals (Positive)**
+  - **Given** a presentation with several rehearsals
+  - **When** I request presentation deletion
+  - **Then** the confirmation lists the rehearsals that will be deleted, and other presentations and their rehearsals remain intact.
+- **AC-09d. Deletion cannot finish (Negative)**
   - **Given** a deletion that cannot finish
   - **When** I return to history
   - **Then** the app reports the incomplete deletion and offers recovery, without claiming that all affected data was removed.
+- **AC-09e. Keep at least one presentation (Negative)** <span style="color:#888;font-weight:normal">*(Added)*</span>
+  - **Given** only one presentation is left
+  - **When** I try to delete it
+  - **Then** the app says to keep at least one presentation, and nothing is deleted.
 
-### 5.8 Original team stories
+### 5.7 Language
 
-The team's user-story exercise produced the four stories below. Their original wording and acceptance criteria are kept here, and each is tested by the criterion in the last column.
+#### US-10. App and feedback language <span style="color:#888;font-weight:normal">*(Added)*</span>
 
-| Author | Original story | Original acceptance criterion | Tested by |
+**As a** user, **I want** to choose English or Korean for the app and its feedback, **so that** I can read results comfortably whatever language I rehearse in.
+
+- **AC-10a. Interface and feedback follow the chosen language (Positive)**
+  - **Given** I chose Korean and rehearse in English
+  - **When** feedback is ready
+  - **Then** the interface and generated feedback appear in Korean, while the transcript and direct quotes from the rehearsal remain in English. The same rule applies when I choose English and rehearse in Korean.
+- **AC-10b. Translation fails (Negative)** <span style="color:#888;font-weight:normal">*(Added)*</span>
+  - **Given** feedback whose translation into my chosen language failed
+  - **When** I open it
+  - **Then** the feedback is shown in the language it was written in, instead of a placeholder or an empty view.
+
+### 5.8 Audience Q&A
+
+#### US-11. Practice answering audience questions <span style="color:#888;font-weight:normal">*(Added)*</span>
+
+**As a** user, **I want** to practice answering questions my audience is likely to ask about my talk, **so that** I am ready for the Q&A after my presentation.
+
+- **AC-11a. Questions for my audience (Positive)**
+  - **Given** a rehearsal in which I spoke (at least 5 words) on more than half of the slides, and an audience set for the presentation
+  - **When** I open audience questions
+  - **Then** a panel of up to three audience members, matched to that audience, each asks one question about a specific slide, and each question has one follow-up.
+- **AC-11b. Too little of the presentation recorded (Negative)**
+  - **Given** a rehearsal in which I spoke (at least 5 words) on half of the slides or fewer
+  - **When** I open audience questions
+  - **Then** no questions are generated, and the app says questions open once more than half the slides are recorded and how many I have recorded so far.
+- **AC-11c. Review a spoken answer (Positive)**
+  - **Given** a question or follow-up
+  - **When** I record a spoken answer
+  - **Then** I can replay it and read a short review that says whether I answered the question or only partly answered it.
+- **AC-11d. No answer heard (Negative)**
+  - **Given** an answer recording with no speech
+  - **When** it is reviewed
+  - **Then** the app says no answer was heard and asks me to record it again, instead of judging it.
+- **AC-11e. Answer too short (Negative)** <span style="color:#888;font-weight:normal">*(Added)*</span>
+  - **Given** an answer shorter than 8 seconds, or with fewer than 15 words
+  - **When** it is reviewed
+  - **Then** the app does not judge it and shows "Answer for at least 8 seconds.".
+
+### 5.9 Scores
+
+#### US-12. See scores for each slide and the whole talk <span style="color:#888;font-weight:normal">*(Added)*</span>
+
+**As a** user, **I want** a score for each slide and for the whole talk, **so that** I know which slides to work on first.
+
+- **AC-12a. Slide score (Positive)**
+  - **Given** a slide on which I spoke
+  - **When** its feedback is ready
+  - **Then** the slide gets a score out of 100 based on whether I covered its key points, how well I explained them and how clearly, with a level from Beginning to Advanced and a reason for each.
+- **AC-12b. Opening and closing slides (Positive)**
+  - **Given** a title-style first or last slide on which I spoke
+  - **When** it is scored
+  - **Then** it is judged on what an opening or a closing should do, such as stating the purpose or ending with a clear takeaway, not on covering content.
+- **AC-12c. Overall score (Positive)**
+  - **Given** a rehearsal in which I spoke on more than half of the gradable slides
+  - **When** feedback is ready
+  - **Then** I get an overall score that combines my slide scores with a judgment of the whole talk's structure, flow, fit for the audience and delivery.
+- **AC-12d. Too little to score (Negative)**
+  - **Given** a slide on which I said fewer than 5 words, or a rehearsal in which I spoke on half of the gradable slides or fewer
+  - **When** I review scores
+  - **Then** the slide says there was too little speech to give feedback, or the overall score asks me to record more slides; skipped slides do not count against me, and no score of 0 is shown in their place.
+
+### 5.10 Key points to cover
+
+#### US-13. See the key points to cover on each slide <span style="color:#888;font-weight:normal">*(Added)*</span>
+
+**As a** user, **I want** to see what each slide should explain while I rehearse, **so that** I do not leave out important points.
+
+- **AC-13a. Key points while rehearsing (Positive)**
+  - **Given** an uploaded presentation and a connection to the server
+  - **When** the slides have been read
+  - **Then** each slide has up to three key points to cover and up to three ideas for going further, and I can open them while rehearsing.
+- **AC-13b. Feedback checks the key points (Positive)**
+  - **Given** a recorded slide with key points
+  - **When** its feedback is ready
+  - **Then** each key point is marked covered, partly covered or missing, with the sentence I said as evidence where it was covered.
+- **AC-13c. Key points unavailable (Negative)**
+  - **Given** the key points cannot be prepared, for example because the phone is offline
+  - **When** I rehearse
+  - **Then** recording still works, the app says the key points are unavailable, and I can try again later.
+
+### 5.11 Stories used in user testing
+
+**Frozen UAT stories.** We froze six stories at the end of Iteration 3 and used them for UAT Cycle 1 (Iteration 4). They are quoted unchanged from the **User Story** tab of the [Iteration 4 UAT workbook](https://docs.google.com/spreadsheets/d/1msuddEecIikY6-PvD1mlmtFlIzOmrz8frR-_GfDpQ7U/edit#gid=0), with the requirements that cover each one in this document.
+
+| Frozen story (Iteration 3) | Covered by | Status |
+| --- | --- | --- |
+| **Upload slides, practice.** As a presenter, I want to upload my own decks and practice my presentation by recording, so that I can use my own resources. | US-01, US-02 | Met |
+| **Transcription and recording.** As a presenter, I want to replay each slide's recording with an accurate transcript, so that I can find the parts that need improvement without losing my original wording. | US-03 | Met |
+| **Speech habit analysis.** As a presenter, I want to review my speaking pace, time per slide, filler words and pauses, so that I can identify sections to shorten and improve my delivery habits. | US-05 | Met; pause count deferred |
+| **AI grading.** As a presenter who wants accurate numerical grading on my presentation, I want to receive a score that is within +/- 10 points of a score given by a human grader. | US-12, NFR-03 | Partly met: every slide and the whole talk are scored (US-12), but the ±10 target is not yet met (Known gap 1) |
+| **AI feedback consistency.** As a presenter who wants to receive written feedback on multiple practice presentations, I want the feedback to remain consistent for the same speech. | US-04, US-12, NFR-03 | Partly met: scores repeat within a median of 4 points when a talk is scored again; the consistency of the written feedback is not measured |
+| **Q&A, target audience.** As a presenter who wants to prepare for questions on my presentation, I want to receive Q&A that reflects the target audience. | US-06, US-11 | Partly met: questions are generated for the chosen audience, but one tester found the change small and the other could not refresh the questions (Testing §5.2) |
+
+**Later test rounds.** UAT Cycle 2 and Alpha testing used short stories restating parts of the stories above. The results are in the Testing Documentation.
+
+| Testing story | UAT Cycle 2 | Alpha | Covered by |
 | --- | --- | --- | --- |
-| 최재원 (Jaewon Choi) | As a student preparing a presentation, I want to review feedback on individual slides from my rehearsal, so that I can focus my practice on the parts that need improvement. | Given the student has a recorded rehearsal with feedback available, When the student selects a slide to review, Then the app displays feedback for that slide. | US-05, AC-05a |
-| 박서연 (Seoyeon Park) | As a business presenter, I want feedback on whether my pitch uses language appropriate for nontechnical clients, so that I can explain my ideas more clearly. | Given the presenter has selected a nontechnical audience and recorded a pitch containing potentially confusing language, When the presenter requests feedback, Then the app highlights that language and suggests clearer wording. | US-07, AC-07a |
-| 현주영 (Juyeong Hyeon) | As a presenter, I want to identify filler words and pauses in my rehearsal, so that I can review my speaking habits and improve my delivery. | Given the presenter has recorded a rehearsal containing filler words and pauses, When the presenter requests feedback, Then the app flags the sections containing filler words and pauses for review. | US-06, AC-06e |
-| 전인준 (Injoon Jeon) | As a professor, I want feedback on explanations that may be difficult for my students, so that I can make complex topics easier to follow. | Given the professor has specified the students' knowledge level and recorded a presentation containing an explanation that assumes more advanced knowledge, When the professor requests feedback, Then the app highlights that explanation and suggests a simpler explanation. | US-07, AC-07c |
+| Record while changing slides and review what I said | Yes | Yes | US-02, US-03 |
+| Each piece of feedback matches the moment in my rehearsal it refers to | Yes | Yes | US-04 |
+| A score on each slide, to see which slide needs the most attention | — | Yes | US-12 |
+| An overall score within ±10 points of a human grader on the same rubric | Yes | — | US-12; release target (§6.2) |
+| Review pace, time per slide, filler words and pauses | Yes | Yes | US-05 |
+| Audience Q&A that reflects the target audience | Yes | Yes | US-06, US-11 |
 
 ## 6. Non-functional Requirements
 
-Each requirement below states testable behavior and how the team will verify it. The team will set numerical targets from Iteration 3 pilot measurements. The table below lists the measures; target values remain unset.
+Eight quality requirements with their status in the final release, followed by the known gaps, the release targets and the app's operating limits.
 
-- **NFR-01. Data integrity:** A new attempt never overwrites an earlier attempt. Every evidence link resolves to the correct deck, slide, attempt and a valid time interval within that recording.
-  *Verification:* compare stored attempts before and after a retry; test invalid references and repeated slide visits.
-- **NFR-02. Responsiveness:** Recording and slide navigation remain usable without waiting for transcription or feedback. Long-running processing shows its current status and a failure or retry state.
-  *Verification:* rehearse with a slow or unavailable network on Galaxy S22 and S23; measure input response and processing time separately.
-- **NFR-03. AI quality and transparency:** Users can tell transcripts, AI summaries, measured statistics and suggestions apart. Uncertain advice is phrased as a prompt to review. A category that could not be analyzed is shown as unavailable, never as zero issues.
-  *Verification:* human review of clean, contradictory, noisy and ambiguous examples; report missed issues and false warnings with their totals.
-- **NFR-04. Recovery:** Saved audio survives analysis failure. Retries do not create duplicate attempts or duplicate active analysis jobs. Interrupted recordings are marked as interrupted, not as complete.
-  *Verification:* interrupt uploads and analysis, send duplicate requests, restart the app, and check saved material and recovery actions.
-- **NFR-05. Privacy:** The app explains what rehearsal data is uploaded, lets users cancel, and allows deletion of saved rehearsal data.
-  *Verification:* cancel an upload and a feedback request, then confirm that deleting a rehearsal removes its app-owned audio and results.
-- **NFR-06. Compatibility, usability and accessibility:** The agreed Android build runs on Galaxy S22 and S23. Recording, saving, processing and failure states look different from each other. Screens remain usable with large text and with TalkBack.
-  *Verification:* complete import, recording, review and recovery tasks on both devices, including permission denial, long text and TalkBack navigation. The published v8 build declares Android API 24 minimum and API 36 target; this does not establish acceptance on every supported device.
-- **NFR-07. Cost and maintainability:** Reopening saved results does not repeat paid analysis. Each processing run records the model version, duration, failed stage and cost where available. Retries reuse successful intermediate results.
-  *Verification:* compare provider requests during replay, refresh and retry; produce a pilot report per rehearsal and stage.
+| Requirement | Expected behavior | Target and how to verify | Status |
+| --- | --- | --- | --- |
+| **NFR-01 · Data integrity** | A new take preserves earlier ones. Feedback links open the correct slide, rehearsal and time interval. | No earlier take changed by a retake; every feedback link opens its own slide and interval. Compare saved takes before and after a retake, and check links for repeated slide visits and invalid references. | Met |
+| **NFR-02 · Responsiveness** | Recording and slide navigation are never blocked while analysis runs. The app shows processing progress and says when processing fails or can be retried. | ANR rate under 1%; median API response under 500 ms. Record a rehearsal on a slow or interrupted connection, and measure slide-change, save, transcription and feedback times separately. | Met: 0 ANRs; median API response 77 ms; median AI feedback time 11 s (§6.2). |
+| **NFR-03 · AI quality and transparency** | Transcripts, delivery statistics and suggestions have distinct labels. Advice points to the evidence it is based on. Missing measurements are shown as unavailable. | AI score within ±10 points of the average human score; scoring the same talk again changes the score by at most 10 points. Have reviewers check clear, contradictory, noisy and ambiguous samples, and record missed issues, false warnings, and whether the advice was correct and useful. | Partly met: scores agree only partly with people. |
+| **NFR-04 · Recovery** | Saved audio survives analysis failures. Retrying uses the same recording and does not create duplicate rehearsals or jobs. Interrupted recordings are marked as interrupted. | No saved audio lost and no duplicate rehearsals after repeated retries. Interrupt an upload or analysis, restart the app and retry. | Met |
+| **NFR-05 · Privacy** | Before any rehearsal data leaves the device, the app explains what is uploaded, to which providers, and the 30-day deletion of inactive data, and asks for permission. The app cannot be used without it. Deleting a presentation removes its audio and results from the phone and the server, and withdrawing permission deletes all of the installation's server data. | Nothing uploaded before the user allows uploads; no matching server data left after a deletion or withdrawal. Check on a fresh install, after deleting a presentation and after withdrawing consent. | Met |
+| **NFR-06 · Compatibility and accessibility** | The app supports import, recording, review and recovery on the course's Galaxy S22 and S23 phones, a Galaxy S25 and an Android tablet. Users can tell recording, saving, processing and failure states apart, and can use large text and TalkBack. | Every task works on all four devices. Run them, including microphone denial, long text, the largest system font and TalkBack navigation. | Partly met: text grows only up to 1.1×, and TalkBack is untested. |
+| **NFR-07 · Cost** | Reopening saved results does not call the AI again, and retries reuse finished work. | No AI calls on reopen; at most 2 hours of transcribed audio per phone a day. Check provider calls during reopen, refresh and retry. | Met |
+| **NFR-08 · Diagnostics and feedback** | Crash, ANR, feature-use and response-time diagnostics are opt-in (unticked by default) and carry no personal data. Turning them off discards unsent reports and resets the analytics ID. An in-app problem-report form, reachable from every screen, attaches the screen, device, Android version, app version and time automatically. | No diagnostics sent before opting in; no personal data in any event. Check the event list, and open the problem-report form from the presentation list, the review and Q&A; it is disabled while recording. | Met |
 
-**Numerical targets: Iteration 3 pilot measurements**
+### 6.1 Known gaps
 
-| Measure | How it will be measured | Status |
+Most important first.
+
+1. **Scores need calibration.** The AI separates strong from weak talks and repeats its scores closely (9 talks scored three times each: median spread 4 points), but it is stricter than people: in UAT Cycle 2 only 7 of 36 scores were within ±10 points of two blind human raters (r = 0.55), and two of the five written beta responses found the scoring too strict. Next: show the rubric before practice, award full marks when a slide meets all its requirements, and recheck against more raters.
+2. **Progress over time is not shown.** The presentation list shows only the latest score, with no trend across rehearsals. Only two beta testers scored the same talk more than once (44 → 60 over 14 rehearsals, 42 → 67 over two), too few to show that scores rise with practice in general. Next: a score history per presentation.
+3. **Depends on outside AI services.** Transcription and feedback run on paid providers (Scribe v2 and language models through OpenRouter). When a provider key failed on December 11–12, new recordings could not be transcribed for about a day until the server was switched to another route. Next: automatic provider fallback and an outage alert.
+4. **Few users share diagnostics.** Diagnostics are opt-in, and 4 of the 11 installs active during the beta turned them on, so the Firebase crash and usage numbers cover a small group. Server-side measurements (response times, feedback runs, usage) cover every install.
+5. **Usability and accessibility.** An alpha tester reported that recording stopped when the screen locked, text is capped at 1.1× the phone's font size, and the app has not been tested with TalkBack, Android's screen reader.
+
+### 6.2 Release targets
+
+| Target | Result | Measured on |
 | --- | --- | --- |
-| Slide-change response during recording | Time from tapping Next to the next slide appearing, on Galaxy S22/S23 | Iteration 3 pilot; target unset |
-| Save time after Stop | Time from Stop to the saved-session state | Iteration 3 pilot; target unset |
-| Processing time | Time from upload to completed transcript, and from feedback start to completed feedback, per minute of audio | Iteration 3 pilot; target unset |
-| Transcription quality | Word error rate on annotated English sample rehearsals | Iteration 3 pilot; target unset |
-| Feedback quality | Share of suggestions that human reviewers rate correct and useful | Iteration 3 pilot; target unset |
-| Cost per rehearsal | Provider cost per rehearsal minute | Iteration 3 pilot; target unset |
+| ANR rate under 1% | 0 ANRs | Crashlytics, Nov 14–Dec 13, installs that turned on diagnostics (4 of the 11 active during the beta) |
+| Median API response under 500 ms | 77 ms (p95 1,182 ms) | Server log, 1,445 requests, Dec 13 |
+| AI feedback time per rehearsal (app-specific metric) | Median 11 s (90th percentile 41 s) | Server, all 20 beta feedback runs, Dec 7–11 |
+| AI score within ±10 points of the average human score on the same rubric | Not yet met: 7 of 36 scores | UAT Cycle 2, two blind raters (Known gap 1) |
 
-**Current limits (published v8).** PDFs allow up to 50 MiB, at least one slide and no fixed slide-count cap. Recordings allow up to 30 minutes; audio uploads allow up to 25,000,000 bytes. Saved duration settings allow 1–30 minutes and audience text up to 500 characters.
+Details are in the Testing Documentation and the Release Readiness Report.
+
+### 6.3 Operating limits
+
+PDFs must be unencrypted, contain at least one slide, be at most 50 MiB and have at most 100 pages. The planned presentation duration can be set from 1 to 30 minutes, and the audience description can contain up to 500 characters. Recording is capped at 30 minutes. A rehearsal processed after Stop can upload at most 25,000,000 bytes of audio. Each phone can send up to 2 hours of audio for transcription per day (KST); past that, the recording stays on the phone and the app says to try again tomorrow. Server data from installations inactive for 30 days is deleted.
 
 ## 7. User Interface Requirements
 
-### Published v8 navigation and available controls
+How the app is used from first run to Q&A: the four main flows and how screens connect (Figure 1), the main screens (Figure 2), and what each screen does with allowed inputs, blocked inputs and failures.
 
-The published UI uses Home, presentation setup, Rehearse, compact slide Review, Full Review and durable Audience Q&A. The first saved recording opens Full Review; later recordings open the selected slide. Home's assessment ring also opens Full Review. Retakes preserve source identity and wait for Keep current/Overwrite; this is not the complete comparison interface required below.
+### 7.1 App flow
 
-Compact Review has measured timing, filler counts and verified content/delivery feedback with complete observations and suggestions in its details. Timing labels use an inclusive ±15% allocation range; fillers are informational unless evidence supports a communication problem. Source-aware seeking preserves play/pause and maps through original recording intervals. Unavailable, stale, incomplete and failed results retain separate states; targeted retries remain explicit and can require uncertain-charge acknowledgement.
+**First run.** A fresh install opens an eight-page tutorial, then a consent dialog that cannot be dismissed (**Privacy policy** or **Allow uploads**). **Home** is a carousel of presentations and includes a seven-slide sample deck about Seoul. A language toggle on the first screen and on Home switches the interface and AI results between English and Korean, and a theme toggle switches between light and dark.
 
-Full Review retains transcript/run playback and cited intervals. Compact Review does not expose every earlier correction, general feedback-update, upload/transcription retry or remote-audio download control. Those missing controls remain gaps; a backend route is not proof of an accessible UI. Passive saved-result reads do not admit work, while app-level hosts may admit initial analysis or synchronized updates for selected recordings. Scores are provisional rubric assessments, not calibrated grades.
+**Setup and recording.** Importing a PDF opens **Setup**, for choosing an audience (Students, Teachers, Colleagues, Clients, General public, or Not sure; long-press Not sure for a custom audience) and a target time. Saving opens the rehearsal screen. While recording, each finished slide is uploaded and analyzed in the background, so feedback for most slides is ready when recording stops. If the phone is offline or live upload is unavailable, the rehearsal is processed after Stop instead.
 
-### Intended tasks and wireframes
+**Stop and review.** Feedback is viewed after Stop. A live rehearsal opens **Overall Review**, where any slide still being analyzed fills in as soon as it is ready. A rehearsal processed after Stop opens **Processing**, where the recording can already be played; **Overall Review** opens when analysis finishes. After three minutes it opens anyway with the results available so far and says the review can be refreshed later. **Overall Review** leads to **Overall feedback**, **Slide feedback** for each slide and **Listen back**; swiping down goes back to the slides, where any slide can be redone; swiping up opens **Audience Q&A**, which shows questions once more than half the slides are recorded (the same rule as the overall score).
 
-The wireframes come from the team's [OutLoud Figma file](https://www.figma.com/design/e8pS6NF8Jqwjnj3QWkDUKl?node-id=2-2) and show the intended tasks and failure states with sample content. Screen IDs (S01, P02, ...) match the Figma frames. These are intended-task wireframes, not screenshots of v8. They retain earlier tabs, Generate feedback, recovery tools and proposed summary/comparison/deletion screens. Section 7.2 specifies the required target behavior; current deviations are stated with each affected flow. Back confirmation, spoken summaries, complete comparison, full deletion and pre-upload rehearsal disclosure remain unmet.
+**Retakes.** Confirming a redo starts a new recording. If there is an earlier take of the same slide, **Compare takes** opens. Listen to **Old take** or **New take**, then choose **Keep old take** or **Keep new take** and return to rehearsal.
 
-### 7.1 Navigation flow
+![Screen flow in the final build, grouped by the four flows above](assets/reqspec/app-flow.png)
 
-Figures 1 to 3 show how users move between screens. Arrow labels name the user action or system event. Solid arrows are normal actions. Dashed arrows and boxes are failures or input that is not allowed. Rounded boxes mark where a figure continues in another figure.
+*Figure 1. Screen flow in the final build.*
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/flow-1-record.png" width="760" alt="Figure 1. Navigation flow for importing a PDF, setting up and recording a rehearsal, including import errors, unsupported decks, denied microphone access, leaving during recording, interrupted recordings and the transcription disclosure."></p>
+### 7.2 App screens
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/flow-2-review.png" width="760" alt="Figure 2. Navigation flow for reviewing a rehearsal, requesting AI feedback, recovering from processing failures and practicing selected slides again."></p>
+<p align="center"><img src="assets/reqspec/app-screens-v2.png" alt="Twelve screens of the final app" width="560"></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/flow-3-history.png" width="760" alt="Figure 3. Navigation flow for practice history, same-slide comparison and deletion, including failure states."></p>
+*Figure 2. Main screens of the final app.*
 
-### 7.2 Screen descriptions
+The table below lists, for each screen, the allowed inputs and their results, and how the app handles blocked inputs and failures. Quoted text is the exact on-screen wording.
 
-#### Home and practice setup (S01, S04)
+| Screen | Allowed input and result | Not allowed or failure |
+| --- | --- | --- |
+| **Tutorial and consent** | Swipe through the eight tutorial pages. **Privacy policy** opens the policy; **Allow uploads** opens Home. | The consent dialog cannot be dismissed with Back or by tapping outside; nothing can be uploaded until **Allow uploads**. |
+| **Home** | Swipe between presentations and tap one to open it. Pull up to import a PDF. Pull down and hold to delete; the dialog "Delete “title”?" lists the rehearsals it removes, with **Delete** or **Cancel**. Hold a presentation to choose its icon. Switch language or theme. Long-press the OutLoud wordmark for **Withdraw upload consent**, which deletes the online data and shows the consent dialog again, and for **Diagnostics: on/off**. | A file that is not a PDF, or is encrypted, empty, over 50 MiB or over 100 pages, is rejected with the reason and the library is unchanged. The last presentation cannot be deleted ("Keep at least one presentation"). If deletion cannot finish, "Deletion incomplete" offers **Retry** or **Later**, and the data stays until deletion finishes. If withdrawing consent fails: "Could not delete your online data. Check your connection and try again." |
+| **Setup** | Set a target time from 1 to 30 minutes on the dial, and choose an audience or write one of up to 500 characters (with a counter). **Save** opens the rehearsal screen. | Values outside these limits are refused: "Use a time from 1–30 minutes and an audience of at most 500 characters." Offline, choices are kept on the phone: "Saved on this phone. Tap Save to retry syncing." |
+| **Rehearse and recording** | Start recording, swipe between slides, open each slide's key points, and tap **Stop** to save. Back asks **Stop and save**, **Discard** (confirmed a second time) or **Keep recording**. Recording stops at 30 minutes. | With microphone access off, recording does not start, and a dialog offers **Open settings** or **Back to presentation**. **Review** is off until recording stops. Offline, recording continues and the rehearsal is processed after Stop. Key points that cannot be prepared show a reason, such as "AI cues are unavailable offline" (the app calls key points cues), and recording still works. If saving fails, an error is shown and the screen returns to idle. After an interruption, recoverable audio is kept: "Interrupted recording recovered. Review the saved audio before keeping it." |
+| **Processing** | Play the recording in **Listen back** while the transcript is pending. **Overall Review** opens when analysis finishes. | After three minutes, **Overall Review** opens with the results available so far: "Showing the results available so far. You can refresh the review later." Past 2 hours of transcribed audio in a day: "You've reached today's AI limit. Your recording is saved on this phone; try again tomorrow." A recording over 25,000,000 bytes is not uploaded: "Audio exceeds 25,000,000 bytes. It stays playable locally; make a shorter new recording to upload." |
+| **Overall Review** | Tap a slide tile to open its **Slide feedback**, or hold it to peek; open **Overall feedback** or **Listen back**; swipe up for **Audience Q&A**; swipe down to go back (to the slides right after a rehearsal, otherwise to Home). | A skipped slide opens a page marked **Not recorded**. The overall score appears only once more than half the slides are recorded; until then it asks to record more than half the slides, and while slides are still being graded it shows "Scoring…". |
+| **Overall feedback** | Read the whole-talk feedback, one point at a time in order of priority. | Until more than half the slides are recorded, it asks to record more than half the slides for an overall score. |
+| **Listen back** | Play the kept takes in slide order, with the transcript lit as it plays, line by line or as the full transcript; filler words are underlined. | While a transcript is pending, the audio still plays. |
+| **Slide feedback** | Play a quoted excerpt from its moment in the recording. Accept a suggested transcript correction, or restore the original sentence. | If transcription failed, **Try again**; if feedback failed, **Retry feedback**. Earlier results stay available. |
+| **Compare takes** | Play **Old take** or **New take**, then **Keep old take** or **Keep new take**. | Leaving before choosing asks "Discard new take?", noting "Your old take will stay selected." |
+| **Audience Q&A** | Tap the microphone and answer out loud; replay the answer and read its review; answer the follow-up. | Before more than half the slides are recorded: "Audience questions open once more than half the slides are recorded. N of M slides recorded so far." An answer with no speech shows **No answer heard**: "We didn’t hear an answer. Record it again and speak clearly." A very short answer: "Answer for at least 8 seconds." |
+| **Every screen** | **Report a problem** opens a form that attaches the screen, device, Android version, app version and time. | **Send report** stays off until the form is filled in. If sending fails: "Could not send the report. Check your connection and try again." |
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s01-home.png" width="270" alt="S01 Home with Import PDF, a recent presentation and navigation tabs"> &nbsp; <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s04-practice-setup.png" width="270" alt="S04 Practice setup with slide preview, audience field and Start rehearsal"></p>
+## 8. Future Work and Removed Criteria
 
-- **Purpose:** Home (S01) lists recent presentations and starts an import. Practice setup (S04) previews the deck and collects optional audience context.
-- **Input:** Import PDF opens the system file picker. In setup, Previous and Next move through the slide preview, and the audience field accepts free text such as "students new to this topic" or a knowledge level.
-- **Transitions:** Choosing a valid PDF opens setup. Open slides opens setup for a saved deck. Review latest rehearsal opens review (S07). Practice opens practice history (S03). Start rehearsal opens the ready-to-record state; it does not start the microphone.
-- **Errors and input not allowed:** Canceling the picker leaves the library unchanged. An unreadable or non-PDF file shows the reason and allows another choice. Import buttons are disabled while an import is running. Start rehearsal is unavailable while the preview is loading or failed, or when the deck cannot be rehearsed. Previous and Next are disabled at the first and last slide. An empty library explains how to import a presentation. Home shows the current file size and slide limits.
+### 8.1 Future work
 
-#### Recording (S05, S05P)
+Two features are left for after the final release.
 
-**V8 deviation:** Back is blocked during active recording. The stop/save/discard confirmation below remains required. The released Redo lifecycle repair permits a new take; it does not implement this confirmation.
+- **Attach a rehearsal script.** Store a written script next to the transcript, to compare what was planned with what was said.
+- **Share rehearsal material.** Send a recording or its feedback to chosen people, such as a teammate or an instructor. This would need user accounts, which OutLoud does not have.
 
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s05-recording.png" width="270" alt="S05 Recording in progress with timer, slide 2 of 3, Previous and Next slide and Stop recording"> &nbsp; <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s05p-microphone-denied.png" width="270" alt="S05P Microphone denied: no recording has started and a message asks the user to allow access"></p>
+### 8.2 Removed acceptance criteria
 
-- **Purpose:** Record the rehearsal while the presenter moves through the slides (S05). S05P is the state after microphone permission is denied.
-- **Input:** Start recording, Previous slide, Next slide and Stop recording.
-- **Transitions:** Start recording asks Android for microphone permission if needed and then starts the timer and recording indicator. Previous and Next change slides; returning to an earlier slide is allowed, and every visit is kept in order. Stop recording saves the attempt and shows the saved-session state, where Open review continues to review and Record again starts a new attempt without replacing the saved one. Back asks whether to stop and save or discard.
-- **Errors and input not allowed:** If permission is denied, no recording starts (S05P) and the app explains how to allow access or return to the deck. Navigation cannot move past the first or last slide. Start, Stop and slide navigation are disabled while recording starts or saves. If recording is interrupted or saving fails, the app keeps recoverable audio, marks the attempt as interrupted, and never shows a failed save as successful.
+The following acceptance criteria were removed for the final build.
 
-#### Review overview, processing and no speech (S07, S07P, S07N)
-
-**V8 deviation:** Rehearsal audio uploads before first-use transcription consent. Cancel prevents transcription but does not undo the upload. The pre-upload disclosure below remains the target requirement. The shipped compact/full-review layout replaces the illustrated tab layout and does not expose every listed update/recovery control.
-
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s07-review-overview.png" width="200" alt="S07 Review overview with duration, words per minute, time on each slide and Generate feedback"> &nbsp; <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s07p-processing.png" width="200" alt="S07P Processing with a saved partial transcript and Generate feedback unavailable"> &nbsp; <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s07n-no-speech.png" width="200" alt="S07N No speech detected, with the saved recording still playable"></p>
-
-- **Purpose:** Overview (S07) summarizes one attempt: duration, speaking rate, time on each slide, processing status and the entry point for AI feedback. S07P and S07N show the processing and no-speech states.
-- **Input:** The Overview, Slides and Transcript tabs; Refresh analysis; Update feedback or Retry feedback; the shared player (Play or Pause, -5 s, +5 s).
-- **Transitions:** Before the first upload, a transcription disclosure explains which data is sent for external processing. Continue uploads the recording and starts transcription automatically; Cancel keeps the attempt on the device for audio playback. Initial selected-slide feedback starts after usable transcription and saved settings are ready. Update feedback requests new results after changes; Retry feedback retries a failed request. Feedback opens in S07F when ready. Switching tabs keeps the playback position. Leaving review pauses audio, and returning does not start it automatically.
-- **Errors and input not allowed:** While processing (S07P), partial results are labeled and feedback waits for usable transcription. When no speech is recognized (S07N), the app says so and keeps the recording playable; it does not create a transcript or feedback. Failed or unavailable measures are labeled, never shown as normal scores. Reopening saved results does not repeat paid analysis.
-
-#### Slide feedback (S07F)
-
-**V8 implementation:** Complete observations/suggestions and targeted recovery are available in compact feedback details. The wireframe's separate Open slide/View transcript/Practice again controls describe intended tasks, not a claim that each is a button in the shipped layout.
-
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s07f-slide-feedback.png" width="300" alt="S07F Evidence-linked coaching: a content suggestion for slide 2 showing the slide text, the spoken sentence with its time range, Play evidence, why to review it and what to try next, followed by an audience suggestion about p95 latency and Practice again"></p>
-
-- **Purpose:** Show AI feedback for the rehearsal, one suggestion per issue, each tied to a slide and a moment in the recording. This is the view that connects feedback to evidence.
-- **Input:** Play evidence, Open slide, View transcript, View suggestion, Practice again and the shared player.
-- **Transitions:** Each suggestion shows its type (content or audience), the slide and visit, the slide evidence, what the presenter said with its time range, why it is worth reviewing and what to try next. Play evidence plays exactly that interval from the same attempt and highlights the matching transcript text. Open slide opens slide review (S08) at that visit; View transcript opens the transcript (S09) at the same interval. Practice again opens selected-slide practice (P02). Back returns to the overview and pauses audio.
-- **Errors and input not allowed:** A suggestion whose slide or time range is invalid is not shown as having valid evidence. While feedback is processing, the app shows S07P; if no speech was recognized, S07N; if audio is missing or analysis failed, recovery (S12). When audio is unavailable, Play evidence is disabled but the written evidence stays readable. Without an audience description, regular feedback is shown without an invented audience profile.
-
-#### Slide and transcript review (S08, S09)
-
-**V8 deviation:** Full Review retains transcript/evidence playback. Must Cover and Further Insight are slide-derived cues; they do not satisfy the spoken Key ideas summary below. Recognition-correction tools are not exposed by the selected compact UI.
-
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s08-slide-review.png" width="270" alt="S08 Slide review showing slide 2, visit 2, time by slide, visit navigation and slide description"> &nbsp; <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s09-transcript.png" width="270" alt="S09 Transcript with timed segments and the shared player"></p>
-
-- **Purpose:** Inspect what happened on each slide (S08) and read the recognized speech (S09).
-- **Input:** Previous visit, Next visit, a transcript segment, the Transcript and Key ideas views, and the shared player.
-- **Transitions:** A slide can have several visits; the selected visit shows its time range, and Previous or Next visit follows recording order. Time by slide totals all visits to that slide. Selecting a transcript segment plays that segment's audio interval. Key ideas shows a separately labeled AI summary of what the presenter said. Delivery feedback shows pace per slide and flags filler words and pauses with links to the audio. The slide description explains the slide's content and is separate from the key ideas summary.
-- **Errors and input not allowed:** A missing PDF does not block available audio or transcript. Playback controls are disabled when audio is unavailable. Partial, failed and no-speech results have different labels. An unavailable summary or delivery category is labeled unavailable.
-
-#### Practice history and recovery (S03, S12)
-
-**V8 deviation:** Local presentation/run state and saved data persist, but the selected compact UI does not expose the full recovery toolset illustrated below. Targeted slide-feedback retry is available; it is distinct from recording-upload/transcription recovery.
-
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s03-practice-history.png" width="270" alt="S03 Practice history with attempts grouped by presentation"> &nbsp; <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/s12-recovery.png" width="270" alt="S12 Recovery with options to recover audio, upload, download for offline review, refresh and retry analysis"></p>
-
-- **Purpose:** Practice history (S03) lists saved attempts grouped by presentation, newest first. Recovery (S12) appears in review when audio, upload or analysis needs attention.
-- **Input:** Refresh history, Open saved rehearsal, Review earlier rehearsal; in recovery: Recover playable audio, Upload recording, Download audio or PDF for offline review, Refresh and Retry analysis.
-- **Transitions:** Opening an attempt shows review with its saved status. Retry analysis reprocesses the same recording and keeps the same attempt. Downloads make saved material available without a connection; transcription and feedback still need a connection.
-- **Errors and input not allowed:** An empty history explains how to record. A failed refresh keeps the cached list and shows a notice. Retry analysis is unavailable while a retry is already running or during a cooldown, and the app shows when it can be retried.
-
-#### Practice selected slides and compare attempts (P02, P03)
-
-**V8 deviation:** Full/slide retakes and Keep current/Overwrite provide partial coverage. The complete selected-slide checklist and same-slide two-attempt audio/transcript/feedback viewer below remain unmet.
-
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/p02-selected-slide-retry.png" width="270" alt="P02 Practice selected slides with All slides, a slide checklist and Record new attempt"> &nbsp; <img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/p03-compare-slide.png" width="270" alt="P03 Compare slide 2 across attempts A and B with Listen buttons"></p>
-
-- **Purpose:** Practice the whole deck or chosen slides again as a new attempt (P02), and compare the same slide across two attempts (P03).
-- **Input:** All slides or individual slide checkboxes, Record new attempt and Cancel; in comparison, the two attempts, Listen to A, Listen to B and Back to rehearsals.
-- **Transitions:** Record new attempt opens the ready-to-record state for the chosen slides; the new recording becomes a separate attempt. Comparison shows each attempt's audio, transcript and feedback for the shared slide, with clear attempt labels.
-- **Errors and input not allowed:** Record new attempt is unavailable until at least one slide or All slides is selected. Cancel leaves all attempts unchanged. If the chosen attempts share no slide from the same deck, the app explains that nothing can be compared. Missing feedback for one attempt is labeled while its audio and transcript stay available.
-
-#### Delete data (P04)
-
-**V8 deviation:** Hide/Undo and local PDF removal are not complete deletion. The confirmation, server cleanup and partial-failure recovery below remain unmet.
-
-<p align="center"><img src="https://raw.githubusercontent.com/wiki/snuhcs-course/swpp-2026-project-team-07/assets/requirements/p04-delete-data.png" width="270" alt="P04 Delete confirmation naming the rehearsal and the data affected, with Cancel and Confirm deletion"></p>
-
-- **Purpose:** Confirm deletion of an attempt or a whole deck.
-- **Input:** Cancel or Confirm deletion.
-- **Transitions:** The confirmation names the attempt or deck and the data affected (audio, transcript, timing and feedback); deck deletion also lists its attempts. Cancel returns to history with nothing deleted. Confirm removes the app-owned data and returns to history.
-- **Errors and input not allowed:** If deletion cannot finish, history reports the incomplete deletion and offers recovery instead of claiming success.
-
-## 8. Additional Features
-
-Audience Q&A and separate English/Korean rehearsal sessions remain in semester scope. Quality evaluation remains incomplete. Slide-description editing, script attachment and team sharing remain optional extensions. The criteria below retain their proposed status.
-
-**US-13. Correct slide descriptions.** As a presenter, I want to inspect and correct saved slide descriptions, so that coaching uses slide information I can review.
-
-- **AC-13a (proposed).** Given a saved description, When I save a valid correction, Then the slide keeps its identity and feedback based on the old description is marked out of date.
-- **AC-13b (proposed).** Given an unsaved, invalid or conflicting edit, When I cancel or try to save it, Then canceling keeps the saved version, and an unsuccessful save explains how to correct or reload the draft.
-
-**US-17. Audience questions.** As a presenter, I want to practice questions about my presentation, so that I can prepare for audience discussion.
-
-- **AC-17a (proposed).** Given a saved presentation with usable content, When I start question practice, Then the questions relate to that presentation and are labeled AI-generated; missing context is explained, not invented.
-
-**US-18. Script attachment.** As a presenter, I want to attach a script to a presentation, so that I can consult my intended explanation while preparing.
-
-- **AC-18a (proposed).** Given a selected presentation, When I attach a supported script or cancel the selection, Then a successful attachment stays separate from the transcript, and canceling or unsupported input leaves existing rehearsal data unchanged.
-
-**US-19. Team sharing.** As a presenter working in a team, I want to share rehearsal material with selected teammates, so that we can coordinate improvements.
-
-- **AC-19a (proposed).** Given an authenticated owner and a selected recipient, When I confirm sharing, Then only the selected material becomes accessible to that recipient, and users without permission cannot access it.
-
-**US-20. Korean rehearsal support.** As a Korean-speaking presenter, I want to review Korean rehearsal speech, so that I can practice in the language of my presentation.
-
-- **AC-20a (proposed).** Given a Korean rehearsal, When I review completed analysis, Then the recognized Korean text is readable and each delivery measure is labeled by what it measures. Quality targets require evaluation before support is claimed.
+- **A separate AI summary of what was said on each slide** (US-03). Per-slide feedback already shows which key points were covered, so we put the effort into feedback quality instead.
+- **A slide checklist before a retry, and comparing two rehearsals' transcripts and feedback side by side** (US-07). Redoing a slide became a new take inside the same rehearsal, compared in Compare takes. Showing both takes' transcripts and feedback side by side remains an idea for later.
