@@ -8,6 +8,7 @@
 - [Design Documentation](Design-Documentation)
 - [Historical Iteration 1 Design](Design-Documentation-Iteration-1)
 - [Testing Documentation](Testing-Documentation)
+- [Release Readiness Report](Release-Readiness-Report)
 - [Test Inventory](Test-Inventory)
 - [Story-to-Test Matrix](Story-Test-Matrix)
 - [User-story exercise](Requirements)
