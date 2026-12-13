@@ -1,6 +1,6 @@
 # Initial proposal
 
-Source-based documentation, updated 2026-09-23. The user identified this [Google Doc](https://docs.google.com/document/d/1Qe2__swmNup3n4YEU-P3852P581e2B45DpaxI9LdElY/edit?tab=t.0) as the initial proposal on 2026-09-23. The following text is from its live revision retrieved that day; it is not a verified September 18 submission snapshot. Later working decisions prioritize phone-only rehearsal; the laptop wording below is retained as initial-proposal history. At the September 23 intake, no revised proposal was supplied. Later draft tabs are now documented in [Proposal versions](Proposal-Revisions), with the [Injoon Edit draft](Revised-Proposal) transcribed separately. Initial-proposal text was checked again on September 25 and is unchanged.
+Source: the initial proposal [Google Doc](https://docs.google.com/document/d/1Qe2__swmNup3n4YEU-P3852P581e2B45DpaxI9LdElY/edit?tab=t.0) (2026-09-23). The following text is from its live revision retrieved that day; it is not a verified September 18 submission snapshot. Later working decisions prioritize phone-only rehearsal; the laptop wording below is retained as initial-proposal history. At the September 23 intake, no revised proposal was supplied. Later draft tabs are now documented in [Proposal versions](Proposal-Revisions), with the [Injoon Edit draft](Revised-Proposal) transcribed separately. Initial-proposal text was checked again on September 25 and is unchanged.
 
 ## Project Name: OutLoud: Presentation Practice Companion App
 

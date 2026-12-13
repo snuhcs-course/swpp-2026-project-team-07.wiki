@@ -12,8 +12,6 @@
 - [UAT](UAT)
 - [Alpha Testing](Alpha-Testing)
 - [Beta Testing](Beta-Testing)
-- [Test Inventory](Test-Inventory)
-- [Story-to-Test Matrix](Story-Test-Matrix)
 
 **Project management**
 - [Project Schedule](Project-Schedule)
@@ -21,6 +19,8 @@
 - [TA Feedback](TA-Feedback)
 - [Proposal](Proposal)
 - [Revised Proposal](Revised-Proposal)
+- [Proposal Versions](Proposal-Revisions)
+- [Week 4 User Stories](Requirements)
 
 **AI collaboration**
 - [AI Collaboration](AI-Collaboration)
@@ -32,7 +32,6 @@
 - Design: [1](Design-Documentation-Iteration-1) · [2](Design-Documentation-Iteration-2) · [3](Design-Documentation-Iteration-3) · [4](Design-Documentation-Iteration-4) · [5](Design-Documentation-Iteration-5)
 - Testing: [2](Testing-Documentation-Iteration-2) · [3](Testing-Documentation-Iteration-3) · [4](Testing-Documentation-Iteration-4) · [5](Testing-Documentation-Iteration-5)
 
-**Reference**
-- [API Contract](API-Contract)
-- [Presentation Scoring](Presentation-Scoring)
-- [Hosted Demo](Hosted-Demo)
+**Source code**
+- [Repository](https://github.com/snuhcs-course/swpp-2026-project-team-07)
+- [Final release](https://github.com/snuhcs-course/swpp-2026-project-team-07/releases/tag/outloud-final-v155-20261213)

@@ -1,4 +1,4 @@
-# Revised proposal — working draft
+# Revised Proposal
 
 Source: [Proposal 2.2 [Injoon Edit]](https://docs.google.com/document/d/1Qe2__swmNup3n4YEU-P3852P581e2B45DpaxI9LdElY/edit?tab=t.pv5yxbte1dz8), observed 2026-09-25. This is a source-text transcription of that named draft, not a declaration of team approval or a verified submission. See [proposal versions and unresolved differences](Proposal-Revisions). The source tab title does not establish who made each edit.
 

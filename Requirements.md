@@ -1,6 +1,6 @@
-# Requirements — revised user stories
+# Week 4 User Stories and Acceptance Criteria
 
-Source-based documentation, updated 2026-09-25. Source selected by the user on 2026-09-23: [Revised copy](https://docs.google.com/document/d/1Luup8CsCdOuLiFHJE2nzAjA6Etv9Robeo4Ow6YhdJGE/edit?tab=t.fe8ra537zczm). Retrieved 2026-09-25. Attribution and wording below are retained from that tab. Selection confirms which document version to use; it does not establish implementation or test results.
+Source: [Revised copy](https://docs.google.com/document/d/1Luup8CsCdOuLiFHJE2nzAjA6Etv9Robeo4Ow6YhdJGE/edit?tab=t.fe8ra537zczm). Retrieved 2026-09-25. Attribution and wording below are retained from that tab. Selection confirms which document version to use; it does not establish implementation or test results.
 
 Week 4 Team Exercise: User Stories & User Acceptance Criteria
 
@@ -73,5 +73,5 @@ Then the app highlights that explanation and suggests a simpler explanation.
 
 These four story/criterion pairs are the revised exercise content, not the entire requirements specification. Still needed: project abstract, competitive context, agreed scope, UI flows, measurable nonfunctional requirements, and executable acceptance-test cases with inputs and expected outputs. The course minimum is at least five acceptance tests; four GWT criteria are not evidence that this minimum is met. Define representative confusing-language examples, audience knowledge assumptions, filler vocabulary and pause thresholds before claiming these behaviors verified. These are recommendations for refinement, not newly adopted requirements.
 
-AI use: Codex transcribed and organized the user-selected revised tab without rewriting the stories or attributing new work to teammates.
+AI use: Codex transcribed and organized the revised tab without rewriting the stories or attributing new work to teammates.
 

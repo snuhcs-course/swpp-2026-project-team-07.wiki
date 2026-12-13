@@ -16,16 +16,15 @@ Team 07 (치르치르): 박서연 · 최재원 · 현주영 · 전인준
 ## Testing
 
 - [User Acceptance Testing (UAT)](UAT) · [Alpha Testing](Alpha-Testing) · [Beta Testing](Beta-Testing)
-- [Test Inventory](Test-Inventory) · [Story-to-Test Matrix](Story-Test-Matrix) · [Testing Supporting Records](Testing-Supporting-Records)
 
 ## Project management
 
 - [Project Schedule](Project-Schedule) · [Daily Standup Meeting Log](Daily-Standup-Meeting-Log) · [TA Feedback](TA-Feedback)
-- [Proposal](Proposal) · [Revised Proposal](Revised-Proposal) · [Proposal Versions](Proposal-Revisions)
+- [Proposal](Proposal) · [Revised Proposal](Revised-Proposal) · [Proposal Versions](Proposal-Revisions) · [Week 4 User Stories](Requirements)
 
 ## AI collaboration
 
-- [AI Collaboration guide](AI-Collaboration)
+- [AI Collaboration overview](AI-Collaboration)
 - Reports: [Iteration 1](AI-Collaboration-Report-Iteration-1) · [Iteration 2](AI-Collaboration-Report-Iteration-2) · [Iteration 3](AI-Collaboration-Report-Iteration-3) · [Iteration 4](AI-Collaboration-Report-Iteration-4) · [Iteration 5](AI-Collaboration-Report-Iteration-5)
 - Prompt logs: [Iteration 1](AI-Collaboration-Prompt-Log-Iteration-1) · [Iteration 2](AI-Collaboration-Prompt-Log-Iteration-2) · [Iteration 3](AI-Collaboration-Prompt-Log-Iteration-3) · [Iteration 4](AI-Collaboration-Prompt-Log-Iteration-4) · [Iteration 5](AI-Collaboration-Prompt-Log-Iteration-5)
 
@@ -42,6 +41,6 @@ Each iteration's documents as submitted. Testing documentation started in Iterat
 | 5 (Dec 4) | [v5.1](Requirements-&-Specifications-Iteration-5) | [Rev 6.0](Design-Documentation-Iteration-5) | [Iteration 5](Testing-Documentation-Iteration-5) |
 | Final (Dec 13) | [v6.0](Requirements-&-Specifications) | [Rev 7.0](Design-Documentation) | [Final](Testing-Documentation) |
 
-## Technical reference
+## Source code
 
-- [API Contract](API-Contract) · [Presentation Scoring](Presentation-Scoring) · [Hosted Demo](Hosted-Demo)
+- [Repository](https://github.com/snuhcs-course/swpp-2026-project-team-07) · [Final release (Build 155)](https://github.com/snuhcs-course/swpp-2026-project-team-07/releases/tag/outloud-final-v155-20261213) · [CI runs](https://github.com/snuhcs-course/swpp-2026-project-team-07/actions)

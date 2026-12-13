@@ -1,6 +1,6 @@
 # Initial-proposal feedback
 
-Received: **2026-09-23**, via the user's pasted TA/professor feedback in the documentation task. Original publication date and individual author: not supplied. Status: **recommendations**, not automatically confirmed requirements. Original wording follows; the response tracker is Codex's synthesis.
+Received: **2026-09-23**, from the TA and professor. Original publication date and individual author: not supplied. Status: **recommendations**, not automatically confirmed requirements. Original wording follows; the response tracker is Codex's synthesis.
 
 ## Original feedback
 
@@ -42,8 +42,8 @@ Received: **2026-09-23**, via the user's pasted TA/professor feedback in the doc
 
 ## Source interpretation
 
-The user identified the [proposal Doc](https://docs.google.com/document/d/1Qe2__swmNup3n4YEU-P3852P581e2B45DpaxI9LdElY/edit?tab=t.0) as the initial proposal. Its live text includes laptop use, broad customer groups and requested Galaxy devices; this historical content does not reverse later working decisions recorded during planning. The selected [Revised copy user stories](https://docs.google.com/document/d/1Luup8CsCdOuLiFHJE2nzAjA6Etv9Robeo4Ow6YhdJGE/edit?tab=t.fe8ra537zczm) include multiple presenter roles; the first beta-test population remains open.
+The [proposal Doc](https://docs.google.com/document/d/1Qe2__swmNup3n4YEU-P3852P581e2B45DpaxI9LdElY/edit?tab=t.0) as the initial proposal. Its live text includes laptop use, broad customer groups and requested Galaxy devices; this historical content does not reverse later working decisions recorded during planning. The selected [Revised copy user stories](https://docs.google.com/document/d/1Luup8CsCdOuLiFHJE2nzAjA6Etv9Robeo4Ow6YhdJGE/edit?tab=t.fe8ra537zczm) include multiple presenter roles; the first beta-test population remains open.
 
 ## AI use
 
-2026-09-23: Codex preserved user-supplied feedback, organized recommended follow-up work and compared it with recorded decisions. No team agreement, feedback publication date, implementation result or human evaluation was invented. This record was subsequently published to the Wiki at the user's request on 2026-09-23; the Google sources were not edited.
+2026-09-23: Codex preserved the feedback, organized recommended follow-up work and compared it with recorded decisions. No team agreement, feedback publication date, implementation result or human evaluation was invented. This record was subsequently published to the Wiki at the user's request on 2026-09-23; the Google sources were not edited.

@@ -19,8 +19,8 @@ The Injoon Edit draft makes audience description optional, limits filler/repetit
 
 | Topic | Observed difference | Treatment in this Wiki |
 | --- | --- | --- |
-| Frontend | Proposal 2 says Kotlin/Jetpack Compose; both 2.2 drafts say Expo/React Native | Preserve both versions; the user's local planning record selects Expo/React Native, but that does not establish a team vote |
-| Transcription | Proposal 2 and 2.2 name candidate CrisperWhisper; Injoon Edit specifies hosted whisper-1 | The latter matches the user's September 24 local baseline choice; no accuracy or performance results are claimed |
+| Frontend | Proposal 2 says Kotlin/Jetpack Compose; both 2.2 drafts say Expo/React Native | Preserve both versions; our planning record selects Expo/React Native, but that does not establish a team vote |
+| Transcription | Proposal 2 and 2.2 name candidate CrisperWhisper; Injoon Edit specifies hosted whisper-1 | The latter matches our September 24 baseline choice; no accuracy or performance results are claimed |
 | Korean and Q&A | Revised drafts list both as additional features; earlier local user decisions include separate English/Korean sessions and semester Q&A after the core flow | Team-approved scope remains unresolved across sources |
 | Delivery feedback | Revised acceptance criterion expects filler/pause flags; Injoon Edit conditions some detection on early validation | Refine measurable acceptance criteria after testing; do not silently weaken or mark the story complete |
 
